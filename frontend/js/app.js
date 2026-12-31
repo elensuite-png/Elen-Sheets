@@ -280,7 +280,7 @@
         '<div class="hero-actions"><button type="button" class="btn btn-primary" data-new-doc="blank">Nouveau classeur</button>' +
         '<button type="button" class="btn" data-nav="templates" style="background:rgba(255,255,255,.12);color:#fff">Voir les modèles</button>' +
         '<button type="button" class="btn" data-new-ai style="background:rgba(255,255,255,.12);color:#fff">✦ Générer avec l’IA</button></div></div>' +
-        '</div></section>';
+        '</section>';
 
       if (libraryIndex().length === 0 && !filteredRemote.length && !q) {
         html += '<div class="empty-state"><b>Votre espace est prêt</b>Créez un classeur vide, partez d’un modèle professionnel ou décrivez votre besoin à Elen AI.</div>';
