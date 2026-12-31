@@ -274,18 +274,13 @@
     if (nav === 'home') {
       const userName = (settings().profile && settings().profile.name) || 'vous';
       html += '<section class="hero">' +
-        '<div class="hero-card dark"><div class="hero-slogan">Think smarter. Work better.</div>' +
+        '<div class="hero-card dark">' +
         '<h1>Bonjour ' + esc(userName) + ', que voulez-vous construire ?</h1>' +
         '<p>Elen Sheets réunit un tableur professionnel, des graphiques, des tableaux de bord et Elen AI. Tout fonctionne hors ligne sur cet appareil.</p>' +
         '<div class="hero-actions"><button type="button" class="btn btn-primary" data-new-doc="blank">Nouveau classeur</button>' +
         '<button type="button" class="btn" data-nav="templates" style="background:rgba(255,255,255,.12);color:#fff">Voir les modèles</button>' +
         '<button type="button" class="btn" data-new-ai style="background:rgba(255,255,255,.12);color:#fff">✦ Générer avec l’IA</button></div></div>' +
-        '<div class="hero-card"><div class="stats-row">' +
-        '<div class="stat-card"><b>' + idx.length + '</b><span>documents locaux</span></div>' +
-        '<div class="stat-card"><b>' + favorites.length + '</b><span>favoris</span></div>' +
-        '<div class="stat-card"><b>' + (T.TEMPLATES.length) + '</b><span>modèles prêts</span></div>' +
-        '<div class="stat-card"><b>' + (state.cloud.online ? (state.cloud.cloudDocs.length || 0) : '—') + '</b><span>documents cloud</span></div>' +
-        '</div></div></section>';
+        '</section>';
 
       if (libraryIndex().length === 0 && !filteredRemote.length && !q) {
         html += '<div class="empty-state"><b>Votre espace est prêt</b>Créez un classeur vide, partez d’un modèle professionnel ou décrivez votre besoin à Elen AI.</div>';
