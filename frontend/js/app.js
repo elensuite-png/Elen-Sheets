@@ -261,45 +261,38 @@
       thumb: 'table', cloudDoc: true, cloudRole: d.role, remoteId: d.id, ownerName: d.ownerName
     }));
     const matchQ = (e) => !q || String(e.name || '').toLowerCase().includes(q) || String(e.category || '').toLowerCase().includes(q) || String(e.description || '').toLowerCase().includes(q);
-    const filteredLocal = localEntries.filter(matchQ);
-    const filteredRemote = remoteEntries.filter(matchQ);
-    const favorites = [...filteredLocal, ...filteredRemote].filter((e) => e.favorite);
-    const shared = filteredRemote.filter((e) => e.cloudRole && e.cloudRole !== 'owner');
-    const nav = state.nav;
+    const local = localEntries.filter(matchQ);
+    const remote = remoteEntries.filter(matchQ);
+    const all = [...local, ...remote];
+    const favorites = all.filter((e) => e.favorite);
+    const shared = remote.filter((e) => e.cloudRole && e.cloudRole !== 'owner');
     let html = '';
-
-    // Barre cloud
-    html += cloudBarHTML();
-
-    if (nav === 'home') {
-      html += sectionDocs('Documents récents', filteredLocal.length + filteredRemote.length, [...filteredLocal, ...filteredRemote].slice(0, 8), 'recent', 'Aucun document pour le moment.');
-      html += sectionDocs('Favoris', favorites.length, favorites.slice(0, 4), 'favorites', 'Marquez un document avec ★ pour le retrouver ici.');
-      if (state.cloud.online) html += sectionDocs('Documents partagés', shared.length, shared.slice(0, 4), 'shared', 'Les classeurs partagés avec vous apparaissent ici.');
-      html += '<div class="section-head"><h2>Modèles</h2><span class="count">' + T.TEMPLATES.length + '</span><span class="spacer"></span><button type="button" class="link-btn" data-nav="templates">Toute la galerie →</button></div>';
-      html += templateGrid(T.TEMPLATES.slice(0, 4)).join('');
-    } else if (nav === 'recent') {
-      html += '<div class="section-head"><h2>Documents récents</h2><span class="count">' + (filteredLocal.length + filteredRemote.length) + '</span></div>';
-      html += (filteredLocal.length + filteredRemote.length) ? '<div class="card-grid">' + [...filteredLocal, ...filteredRemote].map((e) => docCardHTML(e)).join('') + '</div>'
-        : '<div class="empty-state"><b>Aucun document récent</b>Créez un classeur pour commencer.</div>';
-    } else if (nav === 'favorites') {
-      html += '<div class="section-head"><h2>Favoris</h2><span class="count">' + favorites.length + '</span></div>';
-      html += favorites.length ? '<div class="card-grid">' + favorites.map((e) => docCardHTML(e)).join('') + '</div>'
-        : '<div class="empty-state"><b>Aucun favori</b>Cliquez sur l’étoile d’un document pour l’ajouter à vos favoris.</div>';
-    } else if (nav === 'shared') {
-      html += '<div class="section-head"><h2>Partagés avec moi</h2><span class="count">' + shared.length + '</span></div>';
-      html += shared.length ? '<div class="card-grid">' + shared.map((e) => docCardHTML(e)).join('') + '</div>'
-        : '<div class="empty-state"><b>Aucun document partagé</b>' + (state.cloud.online ? 'Les documents que d’autres utilisateurs partagent avec votre compte apparaissent ici.' : 'Connectez-vous et activez un serveur Elen pour recevoir des documents partagés.') + '</div>';
-    } else if (nav === 'templates') {
+    if (state.nav === 'home') {
+      html += '<section class="dashboard-intro"><div><span class="eyebrow">ESPACE DE TRAVAIL</span><h1>Vos classeurs</h1><p>Retrouvez vos documents et reprenez votre travail.</p></div></section>';
+      html += '<section class="quick-actions" aria-label="Création rapide">' +
+        '<button type="button" class="quick-action primary" data-dashboard-action="blank"><span class="quick-icon">＋</span><span><b>Nouveau classeur</b><small>Feuille vide</small></span></button>' +
+        '<button type="button" class="quick-action" data-dashboard-action="ai"><span class="quick-icon">✧</span><span><b>Générer avec l’IA</b><small>À partir d’une demande</small></span></button>' +
+        '<button type="button" class="quick-action" data-dashboard-action="import"><span class="quick-icon">↥</span><span><b>Importer</b><small>XLSX, CSV ou ELEN</small></span></button>' +
+        '<button type="button" class="quick-action" data-dashboard-action="template"><span class="quick-icon">▦</span><span><b>Modèles</b><small>Partir d’un exemple</small></span></button></section>';
+      html += '<div class="section-head"><h2>Récemment modifiés</h2><span class="spacer"></span><button type="button" class="link-btn" data-nav="recent">Voir tout</button></div>';
+      html += all.length ? '<div class="card-grid">' + all.slice(0, 6).map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Créez un classeur ou commencez avec un modèle.</div>';
+      html += '<div class="section-head"><h2>Modèles</h2><span class="spacer"></span><button type="button" class="link-btn" data-nav="templates">Tous les modèles</button></div>';
+      html += '<div class="card-grid template-grid">' + templateGrid(T.TEMPLATES.slice(0, 5)).join('') + '</div>';
+    } else if (state.nav === 'recent') {
+      html += '<div class="section-head"><h1>Mes classeurs</h1></div>' + (all.length ? '<div class="card-grid">' + all.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Les documents apparaîtront ici.</div>');
+    } else if (state.nav === 'favorites') {
+      html += '<div class="section-head"><h1>Favoris</h1></div>' + (favorites.length ? '<div class="card-grid">' + favorites.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun favori</b>Les classeurs marqués comme favoris apparaîtront ici.</div>');
+    } else if (state.nav === 'shared') {
+      html += '<div class="section-head"><h1>Partagés avec moi</h1></div>' + (shared.length ? '<div class="card-grid">' + shared.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun document partagé</b>Les classeurs partagés avec votre compte apparaîtront ici.</div>');
+    } else if (state.nav === 'templates') {
       const cats = T.CATEGORIES;
       const tpls = T.TEMPLATES.filter((t) => (state.tplCategory === 'Tous' || t.category === state.tplCategory) && matchQ(t));
-      html += '<div class="section-head"><h2>Galerie de modèles</h2><span class="count">' + tpls.length + '</span></div>';
-      html += '<div class="ai-gen-box"><input id="aiTemplateInput" type="text" placeholder="Décrivez le tableau souhaité : « Crée un tableau de gestion des dépenses mensuelles avec catégories, graphiques, totaux et indicateurs de budget »" aria-label="Décrire un modèle">' +
-        '<button type="button" class="btn btn-ai" data-gen-ai>✦ Générer le modèle</button></div>';
+      html += '<div class="section-head"><h1>Modèles</h1></div>';
+      html += '<div class="ai-gen-box"><input id="aiTemplateInput" type="text" placeholder="Décrire le classeur à créer…" aria-label="Décrire un modèle"><button type="button" class="btn btn-primary" data-gen-ai>Générer</button></div>';
       html += '<div class="tpl-cats">' + cats.map((c) => '<button type="button" class="cat-chip' + (state.tplCategory === c ? ' is-active' : '') + '" data-tpl-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
-      html += tpls.length ? '<div class="card-grid">' + templateGrid(tpls).join('') + '</div>' : '<div class="empty-state"><b>Aucun modèle trouvé</b>Essayez une autre catégorie ou une autre recherche.</div>';
-    } else if (nav === 'activity') {
-      html += '<div class="section-head"><h2>Activité récente</h2></div>';
-      html += activityHTML(30);
+      html += tpls.length ? '<div class="card-grid template-grid">' + templateGrid(tpls).join('') + '</div>' : '<div class="empty-state"><b>Aucun modèle trouvé</b>Essayez une autre recherche.</div>';
+    } else if (state.nav === 'activity') {
+      html += '<div class="section-head"><h1>Activité</h1></div>' + activityHTML(30);
     }
     content.innerHTML = html;
     profileUi();
@@ -2392,6 +2385,15 @@
     if (ribTab) {
       $$('.ribbon-tab').forEach((b) => b.classList.toggle('is-active', b === ribTab));
       $$('.ribbon-panel').forEach((p) => { p.hidden = p.dataset.panel !== ribTab.dataset.tab; });
+      return;
+    }
+    const dashboardAction = e.target.closest('[data-dashboard-action]');
+    if (dashboardAction) {
+      const action = dashboardAction.dataset.dashboardAction;
+      if (action === 'blank') openDoc(newBlankDoc());
+      else if (action === 'ai') { openDoc(newBlankDoc(), { openAi: true }); openAiTemplateModal(); }
+      else if (action === 'import') openFromDisk();
+      else if (action === 'template') showHome('templates');
       return;
     }
     const navBtn = e.target.closest('[data-nav]');

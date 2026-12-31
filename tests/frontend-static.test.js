@@ -25,6 +25,9 @@ test('index.html : éléments clés de l’interface présents', () => {
   assert.match(html, /class="toolbar"[\s\S]*?id="btnAi"[\s\S]*?Ouvrir l’IA/);
   assert.ok(!html.includes('data-nav="ai"'), 'IA accessible depuis la barre d’outils');
   assert.ok(!html.includes('data-tab="ai"'), 'pas d’onglet IA séparé');
+  assert.match(html, /data-nav="templates"/);
+  assert.match(html, /data-nav="settings"/);
+  assert.ok(!html.includes('Elen AI'), 'nom IA retiré');
   for (const exp of ['data-export="xlsx"', 'data-export="csv"', 'data-export="pdf"', 'data-export="elen"']) {
     assert.ok(html.includes(exp), 'export : ' + exp);
   }

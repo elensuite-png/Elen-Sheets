@@ -28,7 +28,7 @@
 
       <nav class="side-nav" aria-label="Navigation principale">
         <button type="button" class="nav-item is-active" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg> Accueil</button>
-        <button type="button" class="nav-item" data-nav="recent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Récents</button>
+        <button type="button" class="nav-item" data-nav="recent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> Mes classeurs</button>
         <button type="button" class="nav-item" data-nav="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg> Favoris</button>
         <button type="button" class="nav-item" data-nav="shared"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg> Partagés</button>
 <button type="button" class="nav-item" data-nav="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg> Activité</button>
@@ -191,7 +191,8 @@
         </div>
       </div>
 
-      <div class="tool-group toolbar-ai"><button id="btnAi" class="tool" type="button" title="Ouvrir l’IA" aria-label="Ouvrir l’IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>IA</span></button></div>\n\n      <!-- Insertion -->
+      <div class="tool-group toolbar-ai"><button id="btnAi" class="tool" type="button" title="Ouvrir l’IA" aria-label="Ouvrir l’IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>IA</span></button></div>
+      <!-- Insertion -->
       <div class="ribbon-panel" data-panel="insert" hidden>
         <div class="tool-group">
           <button class="rbtn" type="button" data-cmd="insert-row-above">Ligne au-dessus</button>
@@ -347,7 +348,7 @@
         <div id="chartLayer" class="chart-layer"></div>
         <div id="aiPanel" class="ai-panel" hidden>
           <div class="ai-head">
-            <div><b>✦ Elen AI</b><small id="aiMode">Moteur local · hors ligne</small></div>
+            <div><b>IA</b><small id="aiMode">Moteur local · hors ligne</small></div>
             <button type="button" id="aiClose" class="icon-btn" aria-label="Fermer l'assistant">×</button>
           </div>
           <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
@@ -362,7 +363,7 @@
             <button type="button" data-ai-prompt="Crée un tableau de gestion des dépenses avec catégories, graphiques, totaux et indicateurs de budget">Modèle de budget</button>
           </div>
           <form id="aiForm" class="ai-form" autocomplete="off">
-            <input id="aiInput" type="text" placeholder="Demandez quelque chose sur votre classeur…" aria-label="Demande à Elen AI">
+            <input id="aiInput" type="text" placeholder="Écrire une demande…" aria-label="Demande à l’IA">
             <button type="submit" class="btn btn-primary btn-send">Envoyer</button>
           </form>
         </div>
