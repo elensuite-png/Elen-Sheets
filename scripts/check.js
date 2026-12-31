@@ -15,16 +15,16 @@ function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
 console.log('[check] Structure du projet');
 const required = [
   'frontend/index.html', 'frontend/css/styles.css', 'frontend/css/workspace.css',
-  'frontend/js/engine.js', 'frontend/js/xlsx.js', 'frontend/js/pdf.js', 'frontend/js/templates.js',
+  'frontend/js/engine.js', 'frontend/js/xlsx.js', 'frontend/js/pdf.js',
   'frontend/js/charts.js', 'frontend/js/ai.js', 'frontend/js/api.js', 'frontend/js/desktop.js', 'frontend/js/app.js',
-  'frontend/img/elen-sheets.png',
+  'frontend/img/elen-sheets.png', 'frontend/icons.svg', 'frontend/icons/LICENSE.txt',
   'backend/server.js', 'backend/package.json',
   'src-tauri/Cargo.toml', 'src-tauri/build.rs', 'src-tauri/tauri.conf.json', 'src-tauri/src/main.rs', 'src-tauri/src/lib.rs',
   'src-tauri/capabilities/default.json', 'src-tauri/icons/icon.ico', 'src-tauri/icons/32x32.png', 'src-tauri/icons/128x128.png', 'src-tauri/icons/128x128@2x.png', 'src-tauri/icons/icon.png',
   'assets/img/elen-sheets.png', 'assets/brand/elen-sheets.png', 'assets/icons/elen-sheets.png',
   'scripts/check.js', 'scripts/package-zip.js', 'scripts/make-icons.py',
   'scripts/start-dev.sh', 'scripts/start-dev.bat', 'scripts/build-windows.ps1', 'scripts/build-windows.bat',
-  'tests/engine.test.js', 'tests/templates.test.js', 'tests/charts-ai.test.js', 'tests/files.test.js', 'tests/backend.test.js', 'tests/frontend-static.test.js',
+  'tests/engine.test.js', 'tests/charts-ai.test.js', 'tests/files.test.js', 'tests/backend.test.js', 'tests/frontend-static.test.js',
   'docs/ARCHITECTURE.md', 'docs/INSTALLATION.md', 'docs/COMPILATION-TAURI.md', 'docs/API.md', 'docs/TESTS.md', 'docs/DEPLOIEMENT.md',
   'deploy/render.yaml', 'deploy/Caddyfile.example',
   '.env.example', '.gitignore', 'README.md', 'LICENSE', 'CHANGELOG.md', 'package.json'
@@ -35,7 +35,7 @@ console.log('[check] Fichiers sensibles exclus');
 for (const f of ['.env', 'backend/data/db.json', 'backend/data/audit.log']) { if (exists(f)) bad('ne doit pas être livré : ' + f); else ok('absent : ' + f); }
 
 console.log('[check] Syntaxe JavaScript');
-const jsFiles = ['frontend/js/engine.js', 'frontend/js/xlsx.js', 'frontend/js/pdf.js', 'frontend/js/templates.js', 'frontend/js/charts.js', 'frontend/js/ai.js', 'frontend/js/api.js', 'frontend/js/desktop.js', 'frontend/js/app.js', 'backend/server.js', 'scripts/check.js', 'scripts/package-zip.js'].concat(
+const jsFiles = ['frontend/js/engine.js', 'frontend/js/xlsx.js', 'frontend/js/pdf.js', 'frontend/js/charts.js', 'frontend/js/ai.js', 'frontend/js/api.js', 'frontend/js/desktop.js', 'frontend/js/app.js', 'backend/server.js', 'scripts/check.js', 'scripts/package-zip.js'].concat(
   fs.readdirSync(path.join(ROOT, 'tests')).filter((f) => f.endsWith('.js')).map((f) => 'tests/' + f)
 );
 for (const f of jsFiles) {

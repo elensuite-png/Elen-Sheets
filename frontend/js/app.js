@@ -3,7 +3,6 @@
   'use strict';
   const E = window.ElenEngine;
   const X = window.ElenXlsx;
-  const T = window.ElenTemplates;
   const C = window.ElenCharts;
   const AI = window.ElenAI;
   const P = window.ElenPdf;
@@ -121,7 +120,7 @@
   let saveState = 'local'; // local | saving | cloud | offline
 
   const state = {
-    view: 'home', nav: 'home', search: '', tplCategory: 'Tous', aiOpen: false,
+    view: 'home', nav: 'home', search: '', aiOpen: false,
     cloud: { online: false, rc: false, user: null, cloudDocs: [], status: 'local' },
     busy: false
   };
@@ -215,28 +214,11 @@
     return t ? 'Modifié ' + t : '';
   }
 
-  function thumbHTML(type, color) {
-    const c = color || '#b24e29';
-    switch (type) {
-      case 'bars': return '<div class="thumb-bars">' + [42, 68, 35, 82, 55, 74].map((h, i) => '<span style="height:' + h + '%;background:' + (i % 2 ? c : 'var(--terra)') + '"></span>').join('') + '</div>';
-      case 'line': return '<div class="thumb-bars" style="align-items:center;gap:3px">' + [30, 48, 40, 62, 58, 80, 92].map((h) => '<span style="height:3px;flex:1;border-radius:2px;transform:translateY(' + (40 - h / 2) + 'px);background:' + c + '"></span>').join('') + '</div>';
-      case 'donut': return '<div style="display:flex;height:100%;align-items:center;gap:12px"><div style="width:70px;height:70px;border-radius:50%;background:conic-gradient(' + c + ' 0 42%, var(--peach) 42% 70%, var(--teal) 70% 88%, var(--sand) 88% 100%);position:relative"><div style="position:absolute;inset:20px;border-radius:50%;background:var(--surface)"></div></div><div class="thumb-lines" style="flex:1"><i style="width:80%;background:' + c + '"></i><i style="width:60%"></i><i style="width:70%"></i></div></div>';
-      case 'funnel': return '<div style="display:flex;flex-direction:column;gap:5px;justify-content:center;height:100%">' + [100, 78, 56, 34].map((w, i) => '<i style="display:block;height:12px;border-radius:4px;width:' + w + '%;background:' + c + ';opacity:' + (1 - i * 0.18) + '"></i>').join('') + '</div>';
-      case 'dashboard': return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;height:100%;align-content:center"><i style="grid-column:1/-1;height:16px;border-radius:4px;background:var(--peach-tint)"></i>' + Array.from({ length: 6 }, (_, i) => '<i style="display:block;height:18px;border-radius:4px;background:' + (i % 3 === 0 ? c : 'var(--sand)') + ';opacity:' + (i % 3 === 0 ? 0.85 : 1) + '"></i>').join('') + '</div>';
-      case 'doc': return '<div class="thumb-text"><i style="width:45%;background:' + c + '"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:82%"></i><i style="width:55%"></i></div>';
-      case 'timeline': return '<div style="display:flex;flex-direction:column;gap:7px;justify-content:center;height:100%">' + [85, 60, 72, 48, 35].map((w, i) => '<div style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:' + c + ';display:block"></i><i style="display:block;height:7px;border-radius:4px;width:' + w + '%;background:var(--line-strong)"></i></div>').join('') + '</div>';
-      case 'table': default: return '<div class="thumb-table">' + Array.from({ length: 12 }, () => '<i></i>').join('') + '</div>';
-    }
-  }
-  function docThumbType(d) {
-    const s = d.sheets && d.sheets[0];
-    if (!s) return 'table';
-    if ((s.charts || []).length) return s.charts.some((c) => c.type === 'pie') ? 'donut' : 'bars';
-    return d.sheets.reduce((n, sh) => n + Object.keys(sh.cells || {}).length, 0) > 0 ? 'table' : 'text';
+  function thumbHTML() {
+    return '<svg class="ui-icon doc-type-icon" aria-hidden="true"><use href="icons.svg#file-spreadsheet"></use></svg>';
   }
   function docCardHTML(entry, opts) {
     opts = opts || {};
-    const thumb = entry.thumb || (entry.hasCharts ? 'bars' : (entry.cells > 8 ? 'table' : 'text'));
     const cloud = !!entry.remoteId;
     return '<article class="doc-card" data-doc-card="' + esc(entry.id) + '">' +
       '<button type="button" class="star' + (entry.favorite ? ' on' : '') + '" data-star="' + esc(entry.id) + '" title="Favori" aria-label="Basculer favori">' + (entry.favorite ? '★' : '☆') + '</button>' +
@@ -255,12 +237,12 @@
     const content = $('#homeContent');
     const idx = libraryIndex();
     const q = state.search.trim().toLowerCase();
-    const localEntries = idx.map((e) => Object.assign({}, e, { thumb: e.hasCharts ? 'bars' : (e.cells > 8 ? 'table' : 'text'), cloudDoc: false }));
+    const localEntries = idx.map((e) => Object.assign({}, e, { cloudDoc: false }));
     const remoteEntries = (state.cloud.cloudDocs || []).map((d) => ({
       id: d.id, name: d.name, updatedAt: d.updatedAt, favorite: !!d.favorite, sheets: d.sheets || 1,
-      thumb: 'table', cloudDoc: true, cloudRole: d.role, remoteId: d.id, ownerName: d.ownerName
+      cloudDoc: true, cloudRole: d.role, remoteId: d.id, ownerName: d.ownerName
     }));
-    const matchQ = (e) => !q || String(e.name || '').toLowerCase().includes(q) || String(e.category || '').toLowerCase().includes(q) || String(e.description || '').toLowerCase().includes(q);
+    const matchQ = (e) => !q || String(e.name || '').toLowerCase().includes(q);
     const local = localEntries.filter(matchQ);
     const remote = remoteEntries.filter(matchQ);
     const all = [...local, ...remote];
@@ -270,27 +252,17 @@
     if (state.nav === 'home') {
       html += '<section class="dashboard-intro"><div><span class="eyebrow">ESPACE DE TRAVAIL</span><h1>Vos classeurs</h1><p>Retrouvez vos documents et reprenez votre travail.</p></div></section>';
       html += '<section class="quick-actions" aria-label="Création rapide">' +
-        '<button type="button" class="quick-action primary" data-dashboard-action="blank"><span class="quick-icon">＋</span><span><b>Nouveau classeur</b><small>Feuille vide</small></span></button>' +
-        '<button type="button" class="quick-action" data-dashboard-action="ai"><span class="quick-icon">✧</span><span><b>Générer avec l’IA</b><small>À partir d’une demande</small></span></button>' +
-        '<button type="button" class="quick-action" data-dashboard-action="import"><span class="quick-icon">↥</span><span><b>Importer</b><small>XLSX, CSV ou ELEN</small></span></button>' +
-        '<button type="button" class="quick-action" data-dashboard-action="template"><span class="quick-icon">▦</span><span><b>Modèles</b><small>Partir d’un exemple</small></span></button></section>';
+        '<button type="button" class="quick-action primary" data-dashboard-action="blank"><span class="quick-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#file-plus"></use></svg></span><span><b>Nouveau classeur</b><small>Feuille vide</small></span></button>' +
+        '<button type="button" class="quick-action" data-dashboard-action="ai"><span class="quick-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#sparkles"></use></svg></span><span><b>Assistant IA</b><small>Travailler sur ce classeur</small></span></button>' +
+        '<button type="button" class="quick-action" data-dashboard-action="import"><span class="quick-icon"><svg class="ui-icon" aria-hidden="true"><use href="icons.svg#upload"></use></svg></span><span><b>Importer</b><small>XLSX, CSV ou ELEN</small></span></button></section>';
       html += '<div class="section-head"><h2>Récemment modifiés</h2><span class="spacer"></span><button type="button" class="link-btn" data-nav="recent">Voir tout</button></div>';
-      html += all.length ? '<div class="card-grid">' + all.slice(0, 6).map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Créez un classeur ou commencez avec un modèle.</div>';
-      html += '<div class="section-head"><h2>Modèles</h2><span class="spacer"></span><button type="button" class="link-btn" data-nav="templates">Tous les modèles</button></div>';
-      html += '<div class="card-grid template-grid">' + templateGrid(T.TEMPLATES.slice(0, 5)).join('') + '</div>';
+      html += all.length ? '<div class="card-grid">' + all.slice(0, 6).map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Créez un classeur ou importez un fichier.</div>';
     } else if (state.nav === 'recent') {
       html += '<div class="section-head"><h1>Mes classeurs</h1></div>' + (all.length ? '<div class="card-grid">' + all.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Les documents apparaîtront ici.</div>');
     } else if (state.nav === 'favorites') {
       html += '<div class="section-head"><h1>Favoris</h1></div>' + (favorites.length ? '<div class="card-grid">' + favorites.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun favori</b>Les classeurs marqués comme favoris apparaîtront ici.</div>');
     } else if (state.nav === 'shared') {
       html += '<div class="section-head"><h1>Partagés avec moi</h1></div>' + (shared.length ? '<div class="card-grid">' + shared.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun document partagé</b>Les classeurs partagés avec votre compte apparaîtront ici.</div>');
-    } else if (state.nav === 'templates') {
-      const cats = T.CATEGORIES;
-      const tpls = T.TEMPLATES.filter((t) => (state.tplCategory === 'Tous' || t.category === state.tplCategory) && matchQ(t));
-      html += '<div class="section-head"><h1>Modèles</h1></div>';
-      html += '<div class="ai-gen-box"><input id="aiTemplateInput" type="text" placeholder="Décrire le classeur à créer…" aria-label="Décrire un modèle"><button type="button" class="btn btn-primary" data-gen-ai>Générer</button></div>';
-      html += '<div class="tpl-cats">' + cats.map((c) => '<button type="button" class="cat-chip' + (state.tplCategory === c ? ' is-active' : '') + '" data-tpl-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
-      html += tpls.length ? '<div class="card-grid template-grid">' + templateGrid(tpls).join('') + '</div>' : '<div class="empty-state"><b>Aucun modèle trouvé</b>Essayez une autre recherche.</div>';
     } else if (state.nav === 'activity') {
       html += '<div class="section-head"><h1>Activité</h1></div>' + activityHTML(30);
     }
@@ -302,14 +274,6 @@
     if (entries.length) h += '<div class="card-grid">' + entries.map((e) => docCardHTML(e)).join('') + '</div>';
     else h += '<div class="empty-state">' + esc(emptyText || 'Aucun élément.') + '</div>';
     return h;
-  }
-  function templateGrid(list) {
-    const cards = list.map((t) => '<article class="tpl-card">' +
-      '<div class="thumb" data-use-tpl="' + esc(t.id) + '" title="Utiliser ce modèle">' + thumbHTML(t.thumb && t.thumb.type, t.thumb && t.thumb.color) + '</div>' +
-      '<div class="info"><b>' + esc(t.name) + '</b><small>' + esc(t.category) + '</small><p>' + esc(t.description) + '</p>' +
-      '<div class="doc-meta"><span class="chip terra">' + esc(t.category) + '</span></div>' +
-      '<div class="doc-actions"><button type="button" class="btn btn-primary" data-use-tpl="' + esc(t.id) + '">Utiliser ce modèle</button></div></div></article>');
-    return cards;
   }
   function activityHTML(limit) {
     const local = getActivityLocal();
@@ -1854,7 +1818,6 @@
     'clean-spaces': cleanSpaces, 'round-amounts': roundAmounts, 'auto-report': autoReport,
     'toggle-ai': toggleAi,
     'fullscreen': () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => toast('Plein écran indisponible')); },
-    'ai-template': () => openAiTemplateModal(),
     'ai-formula': () => openAiFor('Crée une formule pour calculer les bénéfices'),
     'ai-chart': () => openAiFor('Génère un graphique'),
     'ai-clean': () => openAiFor('Nettoie mes données'),
@@ -2056,29 +2019,6 @@
   $('#aiClose').addEventListener('click', () => toggleAi(false));
   $('#btnAi').addEventListener('click', () => toggleAi());
 
-  function openAiTemplateModal() {
-    openModal({
-      title: 'Créer un modèle avec l’IA',
-      body: '<p>Décrivez le tableau souhaité. IA construit un classeur complet (colonnes, formules, styles, totaux, graphiques).</p>' +
-        '<div class="field"><label for="aiTplText">Votre description</label><textarea id="aiTplText" rows="4" placeholder="Ex. : Crée un tableau de gestion des dépenses mensuelles avec catégories, graphiques, totaux et indicateurs de budget."></textarea></div>',
-      actions: [
-        { label: 'Annuler', onClick: ({ close }) => close() },
-        { label: 'Générer', primary: true, onClick: ({ close }) => {
-          const text = $('#aiTplText').value.trim();
-          if (!text) return;
-          const d = T.generateFromText(text);
-          close();
-          ensureAiOpen();
-          addAiMessage('user', esc(text));
-          addAiMessage('bot', 'Modèle <b>' + esc(d.name) + '</b> généré avec ' + d.sheets.length + ' feuille(s), formules, styles' + (d.sheets.some((s) => (s.charts || []).length) ? ' et graphiques' : '') + '.', [
-            { label: 'Ouvrir ce classeur', primary: true, onClick: () => { const before = snapshot(); doc = normalizeDoc(d); docNameEl.value = doc.name; undoStack.push(before); undoStack.length = Math.min(undoStack.length, MAX_UNDO); sel = { r: 1, c: 1, ar: 1, ac: 1 }; saveDocLocal(doc); rebuildAll(); saveNow(); addActivity('Modèle IA généré', doc.name); toast('Modèle IA chargé'); } },
-            { label: 'Ignorer', onClick: () => { } }
-          ], 'Le classeur actuel sera remplacé (annulable avec Ctrl+Z).');
-        } }
-      ]
-    });
-  }
-
   // ============================================================
   //  Feuilles
   // ============================================================
@@ -2183,23 +2123,9 @@
     closeFind();
     gridScroll.focus({ preventScroll: true });
   }
-  function createFromTemplate(tplId) {
-    const d = T.buildTemplate(tplId);
-    if (!d) return toast('Modèle introuvable');
-    const full = normalizeDoc(d);
-    openDoc(full);
-    addActivity('Modèle utilisé', (T.getTemplate(tplId) || {}).name || '');
-    toast('Modèle chargé');
-  }
-  function loadNewDoc(kind) {
+  function loadNewDoc() {
     if (editing) finishEditing();
-    let d;
-    if (kind === 'budget') d = T.buildTemplate('budget-mensuel');
-    else if (kind === 'devis') d = T.buildTemplate('devis-client');
-    else if (kind === 'dashboard') d = T.buildTemplate('tableau-bord-ventes');
-    else d = { name: 'Classeur sans titre', sheets: [newSheet('Feuille 1')], active: null };
-    if (kind !== 'blank') { openDoc(normalizeDoc(d)); return; }
-    doc = normalizeDoc(d);
+    doc = newBlankDoc();
     docNameEl.value = doc.name;
     undoStack = []; redoStack = []; historyLog = [];
     sel = { r: 1, c: 1, ar: 1, ac: 1 };
@@ -2353,7 +2279,7 @@
       menu.addEventListener('click', (e) => {
         e.stopPropagation();
         const newItem = e.target.closest('[data-new]');
-        if (newItem) { closeMenus(); loadNewDoc(newItem.dataset.new); return; }
+        if (newItem) { closeMenus(); loadNewDoc(); return; }
         const exportItem = e.target.closest('[data-export]');
         if (exportItem) {
           closeMenus();
@@ -2398,30 +2324,14 @@
     if (dashboardAction) {
       const action = dashboardAction.dataset.dashboardAction;
       if (action === 'blank') openDoc(newBlankDoc());
-      else if (action === 'ai') { openDoc(newBlankDoc(), { openAi: true }); openAiTemplateModal(); }
+      else if (action === 'ai') { openDoc(newBlankDoc(), { openAi: true }); openAiFor('Aide-moi à structurer ce classeur.'); }
       else if (action === 'import') openFromDisk();
-      else if (action === 'template') showHome('templates');
       return;
     }
     const navBtn = e.target.closest('[data-nav]');
     if (navBtn) { showHome(navBtn.dataset.nav); return; }
     const newDocBtn = e.target.closest('[data-new-doc]');
     if (newDocBtn) { if (state.view === 'home') { openDoc(newBlankDoc()); } else loadNewDoc(newDocBtn.dataset.newDoc); return; }
-    if (e.target.closest('[data-new-ai]')) { openDoc(newBlankDoc(), { openAi: true }); openAiTemplateModal(); return; }
-    const tplCat = e.target.closest('[data-tpl-cat]');
-    if (tplCat) { state.tplCategory = tplCat.dataset.tplCat; renderHome(); return; }
-    const useTpl = e.target.closest('[data-use-tpl]');
-    if (useTpl) { createFromTemplate(useTpl.dataset.useTpl); return; }
-    if (e.target.closest('[data-gen-ai]')) {
-      const input = $('#aiTemplateInput');
-      const text = input ? input.value.trim() : '';
-      if (!text) { toast('Décrivez le tableau souhaité.'); if (input) input.focus(); return; }
-      const d = T.generateFromText(text);
-      openDoc(normalizeDoc(d));
-      addActivity('Modèle IA généré', d.name);
-      openAiFor(text);
-      return;
-    }
     const star = e.target.closest('[data-star]');
     if (star) {
       e.stopPropagation();

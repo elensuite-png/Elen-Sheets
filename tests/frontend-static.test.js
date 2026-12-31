@@ -9,8 +9,10 @@ const html = fs.readFileSync(path.join(root, 'frontend/index.html'), 'utf8');
 
 test('dashboard : les actions rapides utilisent les fonctions existantes', () => {
   const app = fs.readFileSync(path.join(root, 'frontend/js/app.js'), 'utf8');
-  for (const action of ['blank', 'ai', 'import', 'template']) assert.ok(app.includes("action === '" + action + "'"));
-  assert.ok(app.includes('T.TEMPLATES.slice(0, 5)'));
+  for (const action of ['blank', 'ai', 'import']) assert.ok(app.includes("action === '" + action + "'"));
+  assert.ok(!app.includes('ElenTemplates'));
+  assert.ok(!app.includes('generateFromText'));
+  assert.ok(!app.includes('templateGrid'));
 });
 
 test('index.html : ressources référencées présentes et scripts dans le bon ordre', () => {
@@ -18,7 +20,7 @@ test('index.html : ressources référencées présentes et scripts dans le bon o
   assert.ok(refs.length >= 8);
   for (const r of refs) assert.ok(fs.existsSync(path.join(root, 'frontend', r)), 'ressource présente : ' + r);
   const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map((m) => m[1]);
-  assert.deepEqual(scripts, ['js/engine.js', 'js/xlsx.js', 'js/pdf.js', 'js/templates.js', 'js/charts.js', 'js/ai.js', 'js/api.js', 'js/desktop.js', 'js/app.js']);
+  assert.deepEqual(scripts, ['js/engine.js', 'js/xlsx.js', 'js/pdf.js', 'js/charts.js', 'js/ai.js', 'js/api.js', 'js/desktop.js', 'js/app.js']);
 });
 
 test('index.html : éléments clés de l’interface présents', () => {
@@ -31,14 +33,12 @@ test('index.html : éléments clés de l’interface présents', () => {
   assert.match(html, /class="toolbar"[\s\S]*?id="btnAi"[\s\S]*?Ouvrir l’IA/);
   assert.ok(!html.includes('data-nav="ai"'), 'IA accessible depuis la barre d’outils');
   assert.ok(!html.includes('data-tab="ai"'), 'pas d’onglet IA séparé');
-  assert.match(html, /data-nav="templates"/);
   assert.match(html, /data-nav="settings"/);
   assert.ok(!html.includes('Elen AI'), 'nom IA retiré');
   const app = fs.readFileSync(path.join(root, 'frontend/js/app.js'), 'utf8');
   assert.ok(app.includes('Enregistré localement'));
   assert.ok(app.includes('À synchroniser'));
   assert.ok(app.includes('Synchronisé'));
-  assert.ok(html.includes('data-nav="templates"'), 'navigation modèles');
   assert.ok(html.includes('data-nav="settings"'), 'navigation paramètres');
   for (const exp of ['data-export="xlsx"', 'data-export="csv"', 'data-export="pdf"', 'data-export="elen"']) {
     assert.ok(html.includes(exp), 'export : ' + exp);
@@ -98,4 +98,17 @@ test('frontend : pas de dépendance CDN externe (fonctionne hors ligne)', () => 
     const text = fs.readFileSync(path.join(root, f), 'utf8');
     assert.ok(!/https?:\/\/(cdn|unpkg|cdnjs)/.test(text), 'pas de CDN dans ' + f);
   }
+});
+
+test('interface sans modèles préfabriqués ni images distantes', () => {
+  assert.ok(!fs.existsSync(path.join(root, 'frontend/js/templates.js')));
+  assert.ok(!fs.existsSync(path.join(root, 'tests/templates.test.js')));
+  assert.ok(!html.includes('Modèles'));
+  assert.ok(!/https?:\/\/[^"'\s]+\.(?:png|jpe?g|webp|gif)(?:\?[^"'\s]*)?/i.test(html));
+  assert.ok(html.includes('icons.svg#house'));
+  const sprite = fs.readFileSync(path.join(root, 'frontend/icons.svg'), 'utf8');
+  for (const name of ['house', 'clock-3', 'star', 'folder', 'users', 'activity', 'settings-2', 'sparkles', 'file-spreadsheet']) {
+    assert.ok(sprite.includes('id="' + name + '"'), 'icône Lucide locale : ' + name);
+  }
+  assert.ok(fs.existsSync(path.join(root, 'frontend/icons/LICENSE.txt')));
 });
