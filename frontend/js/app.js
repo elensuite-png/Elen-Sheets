@@ -347,13 +347,19 @@
     }
     const label = $('#connLabelHome');
     if (label) label.textContent = online ? (state.cloud.user ? 'Connecté · ' + state.cloud.user.name : 'Serveur en ligne') : 'Mode local';
-    const badge = $('#savedBadge');
-    if (badge) {
-      badge.classList.remove('saving');
-      if (saveTimer || state.busy) { badge.classList.add('saving'); badge.textContent = 'Enregistrement…'; }
-      else if (saveState === 'cloud') badge.textContent = 'Synchronisé';
-      else badge.textContent = 'Hors ligne';
-    }
+    const saving = !!(saveTimer || state.busy);
+    const savedLabel = saving ? 'Enregistrement…' :
+      (saveState === 'cloud' && state.cloud.online && state.cloud.user ? 'Synchronisé' :
+        (saveState === 'cloud' ? 'À synchroniser' : 'Enregistré localement'));
+    ['savedBadge', 'savedBadgeHome'].forEach((id) => {
+      const badge = $('#' + id);
+      if (!badge) return;
+      badge.classList.toggle('saving', saving);
+      badge.textContent = savedLabel;
+      badge.title = saving ? 'Enregistrement local en cours' :
+        (savedLabel === 'Synchronisé' ? 'Document enregistré sur cet appareil et synchronisé avec le serveur' :
+          (savedLabel === 'À synchroniser' ? 'Copie locale enregistrée ; synchronisation en attente' : 'Document enregistré sur cet appareil'));
+    });
     profileUi();
   }
 
@@ -549,6 +555,8 @@
   function saveSoon() {
     const badge = $('#savedBadge');
     if (badge) { badge.classList.add('saving'); badge.textContent = 'Enregistrement…'; }
+    const homeBadge = $('#savedBadgeHome');
+    if (homeBadge) { homeBadge.classList.add('saving'); homeBadge.textContent = 'Enregistrement…'; }
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveNow, 450);
   }
@@ -559,8 +567,7 @@
       saveState = doc.meta.remoteId ? 'cloud' : 'local';
       syncSoon();
     }
-    const badge = $('#savedBadge');
-    if (badge) { badge.classList.remove('saving'); badge.textContent = saveState === 'cloud' && state.cloud.online ? 'Synchronisé' : 'Hors ligne'; }
+    updateCloudUi();
   }
 
   // ============================================================

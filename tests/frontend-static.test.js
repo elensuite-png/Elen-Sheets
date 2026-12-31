@@ -34,6 +34,10 @@ test('index.html : éléments clés de l’interface présents', () => {
   assert.match(html, /data-nav="templates"/);
   assert.match(html, /data-nav="settings"/);
   assert.ok(!html.includes('Elen AI'), 'nom IA retiré');
+  const app = fs.readFileSync(path.join(root, 'frontend/js/app.js'), 'utf8');
+  assert.ok(app.includes('Enregistré localement'));
+  assert.ok(app.includes('À synchroniser'));
+  assert.ok(app.includes('Synchronisé'));
   assert.ok(html.includes('data-nav="templates"'), 'navigation modèles');
   assert.ok(html.includes('data-nav="settings"'), 'navigation paramètres');
   for (const exp of ['data-export="xlsx"', 'data-export="csv"', 'data-export="pdf"', 'data-export="elen"']) {
