@@ -1,0 +1,23 @@
+{
+  "name": "elen-sheets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Elen Sheets — tableur intelligent (frontend web, backend Node.js, application de bureau Tauri 2).",
+  "license": "MIT",
+  "author": "Elen Suite",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "backend": "node backend/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:engine": "node --test tests/engine.test.js tests/templates.test.js tests/charts-ai.test.js tests/files.test.js",
+    "test:backend": "node --test tests/backend.test.js",
+    "check": "node scripts/check.js",
+    "icons": "python3 scripts/make-icons.py",
+    "zip": "node scripts/package-zip.js",
+    "tauri": "cargo tauri"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

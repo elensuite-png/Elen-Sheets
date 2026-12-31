@@ -1,0 +1,21 @@
+# Exemple de proxy inverse HTTPS (Caddy) devant Elen Sheets.
+# Caddy obtient et renouvelle automatiquement le certificat TLS.
+elen.exemple.com {
+    encode gzip zstd
+    reverse_proxy 127.0.0.1:8787
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+    }
+}
+
+# Nginx équivalent :
+# server {
+#   listen 443 ssl http2;
+#   server_name elen.exemple.com;
+#   ssl_certificate     /etc/letsencrypt/live/elen.exemple.com/fullchain.pem;
+#   ssl_certificate_key /etc/letsencrypt/live/elen.exemple.com/privkey.pem;
+#   location / { proxy_pass http://127.0.0.1:8787; proxy_set_header Host $host; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; }
+# }

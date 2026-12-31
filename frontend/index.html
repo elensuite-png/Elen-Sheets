@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elen Sheets — Tableur intelligent</title>
+  <meta name="description" content="Elen Sheets, le tableur intelligent de la suite Elen : tableur professionnel, IA intégrée, graphiques, tableaux de bord, formules, .xlsx, .csv, PDF, FCFA.">
+  <meta name="theme-color" content="#faf6f0">
+  <link rel="icon" type="image/png" href="img/elen-sheets.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+  <!-- ================= VUE ACCUEIL ================= -->
+  <div id="homeView" class="home-view">
+    <aside class="side">
+      <div class="side-brand">
+        <img src="img/elen-sheets.png" alt="" width="34" height="34" class="brand-icon">
+        <div class="brand-text">
+          <span class="brand-suite">Elen</span>
+          <span class="brand-app">Sheets</span>
+        </div>
+      </div>
+      <p class="side-slogan">Think smarter. Work better.</p>
+
+      <button id="btnNewWorkbook" class="btn btn-primary side-new" type="button">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Nouveau classeur
+      </button>
+
+      <nav class="side-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-item is-active" data-nav="home">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 8.5 9 3l6 5.5V15H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> Accueil</button>
+        <button type="button" class="nav-item" data-nav="recent">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.5V9l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Récents</button>
+        <button type="button" class="nav-item" data-nav="favorites">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="m9 2.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L9 12.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Favoris</button>
+        <button type="button" class="nav-item" data-nav="shared">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="6" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 14c.3-2 1.8-3 3.5-3s3.2 1 3.5 3M9.5 14c.3-2 1.5-3 3-3s2.7 1 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Partagés</button>
+        <button type="button" class="nav-item" data-nav="templates">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="3" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="10" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Modèles</button>
+        <button type="button" class="nav-item" data-nav="activity">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M2 9h3l2-5 4 10 2-5h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Activité</button>
+        <button type="button" class="nav-item" data-nav="ai">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M9 2.5 10.4 6l3.6 1.4L10.4 9 9 12.5 7.6 9 4 7.4 7.6 6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M13.5 11.5 14 13l1.5.5L14 14l-.5 1.5-.5-1.5L11.5 13l1.5-.5z" fill="currentColor"/></svg> Assistant IA</button>
+        <button type="button" class="nav-item" data-nav="settings">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.5v2M9 13.5v2M2.5 9h2M13.5 9h2M4.4 4.4l1.4 1.4M12.2 12.2l1.4 1.4M13.6 4.4l-1.4 1.4M5.8 12.2l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Paramètres</button>
+      </nav>
+
+      <div class="side-foot">
+        <button type="button" id="btnServerHome" class="conn-chip" title="État du serveur">
+          <span class="conn-dot"></span><span id="connLabelHome">Hors ligne</span>
+        </button>
+        <div class="profile-card" id="profileCard">
+          <span class="avatar" id="profileAvatar">E</span>
+          <div class="profile-meta">
+            <b id="profileName">Invité</b>
+            <small id="profileEmail">Stockage local</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="home-main">
+      <header class="home-top">
+        <div class="search-wrap">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12 12 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="globalSearch" type="search" placeholder="Rechercher un document, un modèle…" aria-label="Recherche globale" autocomplete="off">
+        </div>
+        <div class="home-actions">
+          <span class="saved-badge" id="savedBadgeHome" title="Sauvegarde locale">Enregistré localement</span>
+          <button id="btnThemeHome" class="btn btn-ghost" type="button" title="Changer de thème">Thème</button>
+          <button id="btnAccount" class="btn btn-ghost" type="button">Se connecter</button>
+        </div>
+      </header>
+      <div class="home-content" id="homeContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= VUE ÉDITEUR ================= -->
+  <div id="editorView" class="editor-view" hidden>
+    <header class="topbar">
+      <button id="btnHome" class="btn btn-ghost" type="button" title="Retour à l'accueil">‹ Accueil</button>
+      <div class="brand">
+        <img src="img/elen-sheets.png" alt="" class="brand-icon" width="30" height="30">
+        <div class="brand-text">
+          <span class="brand-suite">Elen</span>
+          <span class="brand-app">Sheets</span>
+        </div>
+      </div>
+      <input id="docName" class="doc-name" type="text" value="Classeur sans titre" aria-label="Nom du classeur" maxlength="80" spellcheck="false">
+      <div class="topbar-actions">
+        <span class="saved-badge" id="savedBadge" title="État de la sauvegarde">Hors ligne</span>
+        <div class="menu-wrap">
+          <button id="btnNew" class="btn btn-ghost" type="button" aria-haspopup="menu" aria-expanded="false">Nouveau
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="newMenu" class="menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-new="blank">Classeur vide</button>
+            <button type="button" role="menuitem" data-new="budget">Modèle : Budget mensuel</button>
+            <button type="button" role="menuitem" data-new="devis">Modèle : Devis client</button>
+            <button type="button" role="menuitem" data-new="dashboard">Modèle : Tableau de bord des ventes</button>
+          </div>
+        </div>
+        <button id="btnOpen" class="btn btn-ghost" type="button" title="Ouvrir un fichier .xlsx, .csv ou .elen">Ouvrir</button>
+        <input id="fileOpen" type="file" accept=".xlsx,.csv,.elen,text/csv" hidden>
+        <div class="menu-wrap">
+          <button id="btnExport" class="btn btn-ghost" type="button" aria-haspopup="menu" aria-expanded="false">Exporter
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="exportMenu" class="menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-export="xlsx">Classeur .xlsx</button>
+            <button type="button" role="menuitem" data-export="csv">Feuille active .csv</button>
+            <button type="button" role="menuitem" data-export="pdf">Document .pdf</button>
+            <button type="button" role="menuitem" data-export="elen">Projet Elen .elen</button>
+          </div>
+        </div>
+        <button id="btnSaveDesktop" class="btn btn-ghost" type="button" title="Enregistrer sur l'ordinateur (Ctrl+S)">Enregistrer</button>
+        <button id="btnCloud" class="btn btn-ghost" type="button" title="Compte et synchronisation">Cloud</button>
+        <button id="btnTheme" class="btn btn-ghost" type="button" title="Thème clair / sombre">Thème</button>
+        <button id="btnAi" class="btn btn-ai" type="button" title="Ouvrir Elen AI">✦ Elen AI</button>
+      </div>
+    </header>
+
+    <!-- Onglets du ruban -->
+    <div class="ribbon-tabs" role="tablist" aria-label="Ruban">
+      <button type="button" class="ribbon-tab is-active" data-tab="home" role="tab">Accueil</button>
+      <button type="button" class="ribbon-tab" data-tab="insert" role="tab">Insertion</button>
+      <button type="button" class="ribbon-tab" data-tab="formulas" role="tab">Formules</button>
+      <button type="button" class="ribbon-tab" data-tab="data" role="tab">Données</button>
+      <button type="button" class="ribbon-tab" data-tab="layout" role="tab">Mise en page</button>
+      <button type="button" class="ribbon-tab" data-tab="charts" role="tab">Graphiques</button>
+      <button type="button" class="ribbon-tab" data-tab="automation" role="tab">Automatisation</button>
+      <button type="button" class="ribbon-tab" data-tab="ai" role="tab">IA</button>
+      <button type="button" class="ribbon-tab" data-tab="view" role="tab">Affichage</button>
+    </div>
+
+    <div class="toolbar" id="ribbon" role="toolbar" aria-label="Mise en forme">
+      <!-- Accueil -->
+      <div class="ribbon-panel" data-panel="home">
+        <div class="tool-group">
+          <button class="tool" type="button" data-cmd="undo" id="btnUndo" title="Annuler (Ctrl+Z)" aria-label="Annuler">
+            <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M6 4 3 7l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 7h7.5a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button class="tool" type="button" data-cmd="redo" id="btnRedo" title="Rétablir (Ctrl+Y)" aria-label="Rétablir">
+            <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="m12 4 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7H7.5a4 4 0 0 0 0 8H10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="tool-group">
+          <select id="fontFamily" class="fmt-select" title="Police" aria-label="Police">
+            <option value="">Police</option>
+            <option value="Inter, Segoe UI, system-ui, sans-serif">Inter</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Consolas, monospace">Consolas</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+          </select>
+          <select id="fontSize" class="fmt-select fmt-select-sm" title="Taille" aria-label="Taille de police">
+            <option value="">Taille</option>
+            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+            <option value="13">13</option><option value="14">14</option><option value="16">16</option>
+            <option value="18">18</option><option value="22">22</option><option value="28">28</option>
+          </select>
+        </div>
+        <div class="tool-group">
+          <button class="tool tool-text tool-bold" type="button" data-cmd="bold" title="Gras (Ctrl+B)" aria-label="Gras">B</button>
+          <button class="tool tool-text tool-italic" type="button" data-cmd="italic" title="Italique (Ctrl+I)" aria-label="Italique">I</button>
+          <button class="tool tool-text tool-underline" type="button" data-cmd="underline" title="Souligné (Ctrl+U)" aria-label="Souligné">U</button>
+          <button class="tool tool-text" type="button" data-cmd="border" title="Bordures" aria-label="Bordures">▦</button>
+        </div>
+        <div class="tool-group">
+          <button class="tool" type="button" data-cmd="align-left" title="Aligner à gauche" aria-label="Aligner à gauche">
+            <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 5h12M3 9h8M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button class="tool" type="button" data-cmd="align-center" title="Centrer" aria-label="Centrer">
+            <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 5h12M5 9h8M4 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button class="tool" type="button" data-cmd="align-right" title="Aligner à droite" aria-label="Aligner à droite">
+            <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 5h12M7 9h8M5 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="tool-group">
+          <label class="tool tool-color" title="Couleur du texte">
+            <span class="tool-text">A</span>
+            <span class="color-bar" id="colorTextBar" style="background:#1b2624"></span>
+            <input type="color" id="colorText" value="#b24e29" aria-label="Couleur du texte">
+          </label>
+          <label class="tool tool-color" title="Couleur de fond">
+            <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M5 11 9.5 3l4.5 8H5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 15h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="color-bar" id="colorFillBar" style="background:#fbe9dc"></span>
+            <input type="color" id="colorFill" value="#fbe9dc" aria-label="Couleur de fond">
+          </label>
+        </div>
+        <div class="tool-group">
+          <select id="fmtSelect" class="fmt-select" title="Format des nombres" aria-label="Format des nombres">
+            <option value="general">Général</option>
+            <option value="number">Nombre</option>
+            <option value="currency">FCFA</option>
+            <option value="percent">Pourcentage</option>
+            <option value="date">Date</option>
+            <option value="custom">Personnalisé…</option>
+          </select>
+          <button class="tool tool-text tool-small" type="button" data-cmd="dec-dec" title="Diminuer les décimales" aria-label="Diminuer les décimales">.0−</button>
+          <button class="tool tool-text tool-small" type="button" data-cmd="dec-inc" title="Augmenter les décimales" aria-label="Augmenter les décimales">.0+</button>
+          <button class="tool tool-text tool-small" type="button" data-cmd="clear-format" title="Effacer la mise en forme" aria-label="Effacer la mise en forme">Effacer</button>
+        </div>
+      </div>
+
+      <!-- Insertion -->
+      <div class="ribbon-panel" data-panel="insert" hidden>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="insert-row-above">Ligne au-dessus</button>
+          <button class="rbtn" type="button" data-cmd="insert-row-below">Ligne en dessous</button>
+          <button class="rbtn" type="button" data-cmd="delete-row">Supprimer la ligne</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="insert-col-left">Colonne à gauche</button>
+          <button class="rbtn" type="button" data-cmd="insert-col-right">Colonne à droite</button>
+          <button class="rbtn" type="button" data-cmd="delete-col">Supprimer la colonne</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="merge-toggle">Fusionner / défusionner</button>
+          <button class="rbtn" type="button" data-cmd="add-rows">+20 lignes</button>
+          <button class="rbtn" type="button" data-cmd="add-cols">+5 colonnes</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="chart-bar">Graphique barres</button>
+          <button class="rbtn" type="button" data-cmd="chart-line">Graphique lignes</button>
+          <button class="rbtn" type="button" data-cmd="chart-pie">Graphique circulaire</button>
+          <button class="rbtn" type="button" data-cmd="chart-area">Graphique aires</button>
+          <button class="rbtn" type="button" data-cmd="chart-kpi">Indicateur KPI</button>
+        </div>
+      </div>
+
+      <!-- Formules -->
+      <div class="ribbon-panel" data-panel="formulas" hidden>
+        <div class="tool-group">
+          <button class="rbtn rbtn-accent" type="button" data-cmd="autosum">Σ Somme automatique</button>
+          <button class="rbtn" type="button" data-cmd="fn-moyenne">MOYENNE</button>
+          <button class="rbtn" type="button" data-cmd="fn-max">MAX</button>
+          <button class="rbtn" type="button" data-cmd="fn-min">MIN</button>
+          <button class="rbtn" type="button" data-cmd="fn-count">NB</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="fn-if">SI(</button>
+          <button class="rbtn" type="button" data-cmd="fn-sumif">SOMME.SI(</button>
+          <button class="rbtn" type="button" data-cmd="fn-countif">NB.SI(</button>
+          <button class="rbtn" type="button" data-cmd="fn-xlookup">RECHERCHEX(</button>
+          <button class="rbtn" type="button" data-cmd="fn-forecast">PREVISION(</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="explain-formula">Expliquer la formule</button>
+          <button class="rbtn" type="button" data-cmd="ai-formula">✦ Générer avec l'IA</button>
+        </div>
+        <span class="ribbon-hint" id="formulaHint">Tapez = dans une cellule pour voir les suggestions.</span>
+      </div>
+
+      <!-- Données -->
+      <div class="ribbon-panel" data-panel="data" hidden>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="sort-asc">Trier A → Z</button>
+          <button class="rbtn" type="button" data-cmd="sort-desc">Trier Z → A</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="find">Rechercher (Ctrl+F)</button>
+          <button class="rbtn" type="button" data-cmd="filter">Filtrer…</button>
+          <button class="rbtn" type="button" data-cmd="clear-filter">Effacer le filtre</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="remove-duplicates">Supprimer les doublons</button>
+          <button class="rbtn" type="button" data-cmd="ai-clean">✦ Nettoyer avec l'IA</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="history">Historique</button>
+        </div>
+      </div>
+
+      <!-- Mise en page -->
+      <div class="ribbon-panel" data-panel="layout" hidden>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="theme">Thème clair / sombre</button>
+          <button class="rbtn" type="button" data-cmd="gridlines">Quadrillage</button>
+          <button class="rbtn" type="button" data-cmd="auto-width">Ajuster les colonnes</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="zoom-out">Zoom −</button>
+          <span class="ribbon-hint" id="zoomLabel">100 %</span>
+          <button class="rbtn" type="button" data-cmd="zoom-in">Zoom +</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="print">Imprimer</button>
+        </div>
+      </div>
+
+      <!-- Graphiques -->
+      <div class="ribbon-panel" data-panel="charts" hidden>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="chart-bar">Barres</button>
+          <button class="rbtn" type="button" data-cmd="chart-line">Lignes</button>
+          <button class="rbtn" type="button" data-cmd="chart-pie">Circulaire</button>
+          <button class="rbtn" type="button" data-cmd="chart-area">Aires</button>
+          <button class="rbtn" type="button" data-cmd="chart-kpi">KPI</button>
+        </div>
+        <div class="tool-group">
+          <label class="ribbon-label" for="chartColor">Couleur</label>
+          <input type="color" id="chartColor" value="#b24e29" aria-label="Couleur du graphique">
+          <button class="rbtn" type="button" data-cmd="chart-png">Exporter en PNG</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="chart-delete">Supprimer le graphique sélectionné</button>
+          <button class="rbtn" type="button" data-cmd="ai-chart">✦ Générer avec l'IA</button>
+        </div>
+      </div>
+
+      <!-- Automatisation -->
+      <div class="ribbon-panel" data-panel="automation" hidden>
+        <div class="tool-group">
+          <button class="rbtn rbtn-accent" type="button" data-cmd="condformat">Mise en forme conditionnelle…</button>
+          <button class="rbtn" type="button" data-cmd="clear-rules">Effacer les règles</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="clean-spaces">Nettoyer les espaces</button>
+          <button class="rbtn" type="button" data-cmd="remove-duplicates">Supprimer les doublons</button>
+          <button class="rbtn" type="button" data-cmd="round-amounts">Arrondir à l'unité</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="auto-report">Générer un rapport automatique</button>
+          <button class="rbtn" type="button" data-cmd="ai-automation">✦ Automatisation IA</button>
+        </div>
+      </div>
+
+      <!-- IA -->
+      <div class="ribbon-panel" data-panel="ai" hidden>
+        <div class="tool-group">
+          <button class="rbtn rbtn-accent" type="button" data-ai-prompt="Analyse mes données">Analyser</button>
+          <button class="rbtn" type="button" data-ai-prompt="Trouve les erreurs">Trouver les erreurs</button>
+          <button class="rbtn" type="button" data-ai-prompt="Nettoie mes données">Nettoyer</button>
+          <button class="rbtn" type="button" data-ai-prompt="Génère un graphique">Graphique</button>
+          <button class="rbtn" type="button" data-ai-prompt="Transforme ces données en tableau de bord">Tableau de bord</button>
+          <button class="rbtn" type="button" data-ai-prompt="Identifie les tendances">Tendances</button>
+          <button class="rbtn" type="button" data-ai-prompt="Prévois les ventes du prochain trimestre">Prévision</button>
+          <button class="rbtn" type="button" data-cmd="ai-template">Générateur de modèle</button>
+        </div>
+        <span class="ribbon-hint">Les actions IA demandent confirmation et s'annulent avec Ctrl+Z.</span>
+      </div>
+
+      <!-- Affichage -->
+      <div class="ribbon-panel" data-panel="view" hidden>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="toggle-ai">Assistant IA</button>
+          <button class="rbtn" type="button" data-cmd="theme">Thème clair / sombre</button>
+          <button class="rbtn" type="button" data-cmd="gridlines">Quadrillage</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="zoom-out">Zoom −</button>
+          <span class="ribbon-hint" id="zoomLabel2">100 %</span>
+          <button class="rbtn" type="button" data-cmd="zoom-in">Zoom +</button>
+        </div>
+        <div class="tool-group">
+          <button class="rbtn" type="button" data-cmd="find">Rechercher</button>
+          <button class="rbtn" type="button" data-cmd="fullscreen">Plein écran</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="formula-bar">
+      <input id="nameBox" class="name-box" type="text" value="A1" aria-label="Cellule active" spellcheck="false" autocomplete="off">
+      <span class="fx" aria-hidden="true">fx</span>
+      <input id="formulaInput" class="formula-input" type="text" value="" aria-label="Barre de formule" placeholder="Saisissez une valeur ou une formule, par exemple =SOMME(B4:B9)" spellcheck="false" autocomplete="off">
+      <div id="formulaSuggest" class="formula-suggest" hidden></div>
+    </div>
+
+    <div class="editor-body">
+      <main class="sheet-area" id="sheetArea">
+        <div id="gridScroll" class="grid-scroll" tabindex="-1">
+          <table id="grid" class="grid" role="grid" aria-label="Feuille de calcul"></table>
+        </div>
+        <div id="chartLayer" class="chart-layer"></div>
+        <div id="aiPanel" class="ai-panel" hidden>
+          <div class="ai-head">
+            <div><b>✦ Elen AI</b><small id="aiMode">Moteur local · hors ligne</small></div>
+            <button type="button" id="aiClose" class="icon-btn" aria-label="Fermer l'assistant">×</button>
+          </div>
+          <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+          <div class="ai-chips" id="aiChips">
+            <button type="button" data-ai-prompt="Analyse mes données">Analyser</button>
+            <button type="button" data-ai-prompt="Trouve les erreurs">Erreurs</button>
+            <button type="button" data-ai-prompt="Nettoie mes données">Nettoyer</button>
+            <button type="button" data-ai-prompt="Génère un graphique">Graphique</button>
+            <button type="button" data-ai-prompt="Transforme ces données en tableau de bord">Tableau de bord</button>
+            <button type="button" data-ai-prompt="Identifie les tendances">Tendances</button>
+            <button type="button" data-ai-prompt="Prévois les ventes du prochain trimestre">Prévision</button>
+            <button type="button" data-ai-prompt="Crée un tableau de gestion des dépenses avec catégories, graphiques, totaux et indicateurs de budget">Modèle de budget</button>
+          </div>
+          <form id="aiForm" class="ai-form" autocomplete="off">
+            <input id="aiInput" type="text" placeholder="Demandez quelque chose sur votre classeur…" aria-label="Demande à Elen AI">
+            <button type="submit" class="btn btn-primary btn-send">Envoyer</button>
+          </form>
+        </div>
+        <div id="findBar" class="find-bar" hidden>
+          <input id="findInput" type="search" placeholder="Rechercher dans la feuille…" aria-label="Rechercher">
+          <span id="findCount" class="find-count">0</span>
+          <button type="button" class="rbtn" id="findPrev">↑</button>
+          <button type="button" class="rbtn" id="findNext">↓</button>
+          <button type="button" class="rbtn" id="findClose">Fermer</button>
+        </div>
+      </main>
+    </div>
+
+    <footer class="bottombar">
+      <div id="tabs" class="tabs" role="tablist" aria-label="Feuilles"></div>
+      <button id="btnAddSheet" class="tab-add" type="button" title="Ajouter une feuille" aria-label="Ajouter une feuille">+</button>
+      <div class="status" id="status"></div>
+      <div class="grow-btns">
+        <button class="btn btn-tiny" type="button" data-cmd="add-rows" title="Ajouter 20 lignes">+20 lignes</button>
+        <button class="btn btn-tiny" type="button" data-cmd="add-cols" title="Ajouter 5 colonnes">+5 colonnes</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fenêtre modale générique -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="icon-btn" id="modalClose" aria-label="Fermer">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFoot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/engine.js" defer></script>
+  <script src="js/xlsx.js" defer></script>
+  <script src="js/pdf.js" defer></script>
+  <script src="js/templates.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/ai.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/desktop.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

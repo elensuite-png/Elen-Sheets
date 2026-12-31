@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Elen Sheets",
+  "version": "1.0.0",
+  "identifier": "com.elensuite.sheets",
+  "build": {
+    "frontendDist": "../frontend",
+    "devUrl": "http://localhost:8787",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Elen Sheets — Think smarter. Work better.",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 600,
+        "resizable": true,
+        "center": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://localhost:* http://127.0.0.1:* https://*; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "Elen Suite",
+    "copyright": "© 2026 Elen Suite",
+    "category": "Productivity",
+    "shortDescription": "Tableur intelligent de la suite Elen",
+    "longDescription": "Elen Sheets est un tableur professionnel avec intelligence artificielle intégrée, graphiques, tableaux de bord, formules françaises et anglaises, compatible .xlsx, .csv et PDF. Il fonctionne hors ligne et se synchronise avec un serveur Elen optionnel.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine",
+        "languages": ["French"],
+        "displayLanguageSelector": false
+      },
+      "wix": {
+        "language": ["fr-FR"]
+      }
+    }
+  }
+}
