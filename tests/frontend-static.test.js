@@ -19,9 +19,12 @@ test('index.html : éléments clés de l’interface présents', () => {
   for (const id of ['homeView', 'editorView', 'btnNewWorkbook', 'globalSearch', 'homeContent', 'docName', 'grid', 'formulaInput', 'nameBox', 'chartLayer', 'aiPanel', 'aiForm', 'findBar', 'modalBackdrop', 'toast', 'ribbon', 'fileOpen', 'exportMenu', 'tabs', 'btnAi']) {
     assert.ok(html.includes('id="' + id + '"'), 'élément #' + id);
   }
-  for (const tab of ['Accueil', 'Insertion', 'Formules', 'Données', 'Mise en page', 'Graphiques', 'Automatisation', 'IA', 'Affichage']) {
+  for (const tab of ['Accueil', 'Insertion', 'Formules', 'Données', 'Mise en page', 'Graphiques', 'Automatisation', 'Affichage']) {
     assert.ok(html.includes('>' + tab + '</button>'), 'onglet du ruban : ' + tab);
   }
+  assert.match(html, /class="toolbar"[\s\S]*?id="btnAi"[\s\S]*?Ouvrir l’IA/);
+  assert.ok(!html.includes('data-nav="ai"'), 'IA accessible depuis la barre d’outils');
+  assert.ok(!html.includes('data-tab="ai"'), 'pas d’onglet IA séparé');
   for (const exp of ['data-export="xlsx"', 'data-export="csv"', 'data-export="pdf"', 'data-export="elen"']) {
     assert.ok(html.includes(exp), 'export : ' + exp);
   }

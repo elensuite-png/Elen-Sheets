@@ -495,7 +495,7 @@
     }
   ];
 
-  const CATEGORIES = ['Tous', 'Finance', 'Comptabilité', 'Gestion commerciale', 'Ventes', 'Stocks', 'Ressources humaines', 'Gestion de projets', 'Marketing', 'CRM', 'Budget personnel', 'Gestion d’entreprise', 'Rapports', 'Analyse de données'];
+  const CATEGORIES = ['Tous', ...Array.from(new Set(TEMPLATES.slice(0, 5).map((t) => t.category)))];
 
   // ---------- AI Template Generator ----------
   // Génère un classeur structuré à partir d'une description libre (sans réseau).
@@ -530,7 +530,7 @@
     }
     // Modèle générique structuré selon les mots-clés
     const s = build({
-      name: 'Tableau', title: 'Tableau de gestion', subtitle: 'Généré par Elen AI à partir de votre demande',
+      name: 'Tableau', title: 'Tableau de gestion', subtitle: 'Généré par IA à partir de votre demande',
       headers: ['Élément', 'Catégorie', 'Quantité', 'Prix unitaire', 'Montant', 'Statut'],
       colFormats: [null, null, 'number', 'currency', 'currency', null],
       rows: [
@@ -553,7 +553,7 @@
 
   function buildStock(chart, totals) {
     const s = build({
-      name: 'Stock', title: 'Gestion de stock', subtitle: 'Généré par Elen AI',
+      name: 'Stock', title: 'Gestion de stock', subtitle: 'Généré par IA',
       headers: ['Référence', 'Article', 'Stock initial', 'Entrées', 'Sorties', 'Stock final', 'Valeur', 'Alerte'],
       colFormats: [null, null, 'number', 'number', 'number', 'number', 'currency', null],
       rows: [
@@ -584,7 +584,7 @@
     const last = 4 + rows.length - 1;
     const s = build({
       name: 'Budget', title: (personal ? 'Budget personnel' : 'Budget de gestion') + ' — ' + monthName + ' ' + year,
-      subtitle: 'Prévu contre réel (FCFA) — généré par Elen AI',
+      subtitle: 'Prévu contre réel (FCFA) — généré par IA',
       headers: ['Catégorie', 'Type', 'Prévu', 'Réel', 'Écart'],
       colFormats: [null, null, 'currency', 'currency', 'currency'],
       rows: rows.map((r, i) => [r[0], r[1], r[2], r[3], '=C' + (4 + i) + '-D' + (4 + i)]),
@@ -601,7 +601,7 @@
   function salesDoc(chart, kpi, totals, monthName, year) {
     const s = build({
       name: 'Ventes', title: 'Tableau des ventes — ' + monthName + ' ' + year,
-      subtitle: 'Suivi du chiffre d’affaires par mois — généré par Elen AI',
+      subtitle: 'Suivi du chiffre d’affaires par mois — généré par IA',
       headers: ['Mois', 'Ventes', 'Objectif', 'Écart', 'Taux d’atteinte'],
       colFormats: [null, 'currency', 'currency', 'currency', 'percent'],
       rows: [
@@ -629,7 +629,7 @@
 
   function projectDoc(chart, totals) {
     const s = build({
-      name: 'Projet', title: 'Planning de projet', subtitle: 'Tâches et avancement — généré par Elen AI',
+      name: 'Projet', title: 'Planning de projet', subtitle: 'Tâches et avancement — généré par IA',
       headers: ['Tâche', 'Responsable', 'Début', 'Fin', 'Avancement', 'Statut'],
       colFormats: [null, null, 'date', 'date', 'percent', null],
       rows: [
@@ -651,7 +651,7 @@
 
   function staffDoc(totals) {
     const s = build({
-      name: 'Personnel', title: 'Liste du personnel', subtitle: 'Effectif et masse salariale — généré par Elen AI',
+      name: 'Personnel', title: 'Liste du personnel', subtitle: 'Effectif et masse salariale — généré par IA',
       headers: ['Matricule', 'Nom', 'Poste', 'Service', 'Embauche', 'Salaire brut'],
       colFormats: [null, null, null, null, 'date', 'currency'],
       rows: [
@@ -668,7 +668,7 @@
 
   function crmDoc(chart) {
     const s = build({
-      name: 'Prospects', title: 'Pipeline commercial', subtitle: 'Prospects et montants — généré par Elen AI',
+      name: 'Prospects', title: 'Pipeline commercial', subtitle: 'Prospects et montants — généré par IA',
       headers: ['Entreprise', 'Contact', 'Étape', 'Montant estimé', 'Probabilité', 'Montant pondéré'],
       colFormats: [null, null, null, 'currency', 'percent', 'currency'],
       rows: [
