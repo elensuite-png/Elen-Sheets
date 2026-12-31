@@ -4,7 +4,7 @@ const path = require('node:path');
 const { collect, buildZip } = require('./package-zip');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'ELEN-SHEETS-UI-REDESIGN.zip');
-const allowed = ['frontend/', 'src-tauri/', 'assets/', 'docs/', 'deploy/'];
+const allowed = ['frontend/', 'src-tauri/', 'assets/', 'docs/', 'deploy/', 'backend/', 'scripts/', 'tests/'];
 const rootFiles = new Set(['README.md', 'LICENSE', 'CHANGELOG.md', 'package.json', '.env.example', '.gitignore']);
 const { files, dirs } = collect();
 const keep = (rel) => rootFiles.has(rel) || allowed.some((prefix) => rel.startsWith(prefix));

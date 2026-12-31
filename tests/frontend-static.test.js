@@ -10,7 +10,7 @@ const html = fs.readFileSync(path.join(root, 'frontend/index.html'), 'utf8');
 test('dashboard : les actions rapides utilisent les fonctions existantes', () => {
   const app = fs.readFileSync(path.join(root, 'frontend/js/app.js'), 'utf8');
   for (const action of ['blank', 'ai', 'import', 'template']) assert.ok(app.includes("action === '" + action + "'"));
-  assert.match(app, /T\\.TEMPLATES\\.slice\\(0, 5\\)/);
+  assert.ok(app.includes('T.TEMPLATES.slice(0, 5)'));
 });
 
 test('index.html : ressources référencées présentes et scripts dans le bon ordre', () => {
