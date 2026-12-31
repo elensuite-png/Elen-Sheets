@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+target/
+dist/
+build/
+.cache/
+.tmp/
+tmp/
+__pycache__/
+*.pyc
+backend/data/
+*.log
+.DS_Store
+Thumbs.db
+ELEN-SHEETS-*.zip
