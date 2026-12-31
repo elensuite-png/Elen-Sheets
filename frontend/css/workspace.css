@@ -235,7 +235,7 @@ html[data-theme="dark"] .doc-card .star { background: rgba(0,0,0,0.45); color: #
   background: var(--surface); color: var(--ink-2); font-size: 12.5px; font-weight: 500;
   cursor: pointer; white-space: nowrap;
 }
-.rbtn:hover { border-color: var(--terra); color: var(--terra-deep); background: var(--peach-tint); }
+.rbtn:hover { border-color: var(--teal); color: var(--teal-deep); background: var(--teal-tint); }
 .rbtn-accent { background: var(--terra); color: #fff9f3; border-color: transparent; font-weight: 600; }
 .rbtn-accent:hover { background: var(--terra-deep); color: #fff9f3; }
 .ribbon-hint { font-size: 11.5px; color: var(--muted); padding: 0 6px; white-space: nowrap; }
@@ -426,7 +426,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .btn-ai { background: linear-gradient(135deg, #327b72, #20594f); }
 .tool { border-radius: 9px; }
 .tool:hover { background: var(--teal-tint); color: var(--teal-deep); }
-.tool.is-active { background: var(--peach-tint); border-color: var(--peach); color: var(--terra-deep); }
+.tool.is-active { background: var(--teal-tint); border-color: transparent; color: var(--teal-deep); }
 .fmt-select, .name-box { border-radius: 10px; }
 .home-view { background: var(--bg); }
 .side {
@@ -546,28 +546,39 @@ input, select, textarea { accent-color: var(--teal); }
   .brand-suite { display: none; }
 }
 
-/* Interface compacte */
-.side { width: 216px; padding: 14px 10px 10px; }
-.nav-item { gap: 9px; padding: 7px 9px; font-size: 13px; border-radius: 7px; }
-.nav-item svg { width: 16px !important; height: 16px !important; flex: 0 0 16px; }
-.nav-item svg * { fill: none !important; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.ribbon-tabs { gap: 0; padding: 0 10px; }
-.ribbon-tab { padding: 7px 10px 6px; font-size: 12px; font-weight: 550; }
-.toolbar { gap: 4px; padding: 3px 9px; min-height: 38px; }
-.tool-group { gap: 1px; padding-right: 5px; }
-.tool { min-width: 28px; height: 28px; padding: 0 5px; border-radius: 6px; font-size: 12px; }
-.tool svg { width: 14px; height: 14px; }
-.toolbar-ai { margin-left: auto; border-left: 1px solid var(--line); border-right: 0; padding: 0 0 0 7px; }
-.toolbar-ai .tool { gap: 5px; min-width: 48px; color: var(--teal-deep); }
-.toolbar-ai .tool svg { width: 15px; height: 15px; }
-.toolbar-ai .tool:hover { background: var(--teal-tint); }
-.ribbon-panel { gap: 4px; }
-.rbtn { height: 27px; padding: 0 8px; font-size: 11.5px; border-radius: 6px; }
-.fmt-select { height: 28px; min-width: 72px; padding: 0 7px; border-radius: 6px; font-size: 12px; }
-.fmt-select-sm { min-width: 52px; }
-.formula-bar { min-height: 34px; }
-
 @media(max-width:1180px) { .topbar { gap:8px; padding-inline:10px; } .topbar-actions { gap:2px; } .topbar-actions .btn { padding-inline:7px; font-size:12px; } .brand { gap:7px; } .brand-icon { width:26px; height:26px; } }
 @media(max-width:900px) { .side { width:64px; padding:12px 6px; } .side-brand .brand-text,.profile-meta,.conn-chip .conn-label { display:none; } .side-nav .nav-item { justify-content:center; padding:9px 0; gap:0; font-size:0; } .side-new { padding:8px 4px; font-size:0; } .profile-card { justify-content:center; padding:6px; } .conn-chip { justify-content:center; padding:7px; } .ai-panel { width:min(352px,88vw); } }
 @media(max-width:760px) { .topbar { gap:5px; padding:5px 7px; flex-wrap:nowrap; overflow-x:auto; } .topbar .brand-text { display:none; } .doc-name { min-width:90px; max-width:180px; } .topbar-actions .btn { padding:5px 6px; } .saved-badge { display:none; } .toolbar { padding:3px 7px; } .ribbon-tabs { padding-inline:6px; } .ribbon-tab { padding-inline:8px; } .formula-bar { padding:4px 8px; gap:5px; } .name-box { width:58px; } .grow-btns { display:none; } .status { font-size:11px; gap:6px; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
+
+/* Éditeur */
+.topbar { min-height:48px; gap:10px; padding:6px 12px; }
+.brand-icon { width:26px; height:26px; border-radius:7px; box-shadow:none; }
+.doc-name { font-size:13px; max-width:260px; padding:5px 8px; }
+.topbar-actions { gap:3px; }
+.topbar-actions .btn { min-height:29px; padding:4px 8px; border-radius:6px; font-size:12px; font-weight:550; }
+.saved-badge { padding:4px 8px; border-radius:6px; font-size:10.5px; }
+.ribbon-tabs { min-height:34px; }
+.ribbon-tab { padding:7px 10px 6px; font-size:12px; font-weight:550; }
+.toolbar { min-height:39px; gap:4px; padding:4px 10px; }
+.tool-group { gap:1px; padding-right:5px; }
+.tool { min-width:28px; height:28px; padding:0 5px; border-radius:5px; }
+.tool svg { width:14px; height:14px; }
+.fmt-select { height:28px; min-width:70px; border-radius:6px; font-size:12px; }
+.toolbar-ai { margin-left:auto; border-left:1px solid var(--line); border-right:0; padding:0 0 0 8px; }
+.toolbar-ai .tool { min-width:42px; gap:5px; color:var(--teal-deep); font-weight:600; }
+.toolbar-ai .tool svg { width:15px; height:15px; }
+.formula-bar { min-height:38px; padding:5px 10px; gap:8px; background:var(--surface); border-bottom:1px solid var(--line); }
+.name-box { width:66px; height:27px; border-radius:6px; font-size:12px; }
+.fx { color:var(--muted); font-size:13px; }
+.formula-input { min-height:27px; font-size:12.5px; }
+.grid th { background:#f4f6f4; color:#66736e; font-size:11px; font-weight:550; }
+.grid td.cell { border-color:#edf0ed; font-size:12.5px; }
+.grid td.cell.active { outline-color:var(--teal); }
+.bottombar { min-height:38px; border-top:1px solid var(--line); background:var(--surface); }
+.tabs .tab { min-height:30px; border-radius:5px 5px 0 0; }
+.ai-panel { border-left:1px solid var(--line); box-shadow:-10px 0 28px -26px rgba(20,40,35,.4); }
+.ai-head { padding:10px 12px; }
+.ai-head b { font-size:13px; font-weight:650; }
+.ai-chips { gap:5px; }
+.ai-chips button { border-radius:6px; }
