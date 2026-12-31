@@ -272,25 +272,11 @@
     html += cloudBarHTML();
 
     if (nav === 'home') {
-      const userName = (settings().profile && settings().profile.name) || 'vous';
-      html += '<section class="hero">' +
-        '<div class="hero-card dark">' +
-        '<h1>Bonjour ' + esc(userName) + ', que voulez-vous construire ?</h1>' +
-        '<p>Elen Sheets réunit un tableur professionnel, des graphiques, des tableaux de bord et Elen AI. Tout fonctionne hors ligne sur cet appareil.</p>' +
-        '<div class="hero-actions"><button type="button" class="btn btn-primary" data-new-doc="blank">Nouveau classeur</button>' +
-        '<button type="button" class="btn" data-nav="templates" style="background:rgba(255,255,255,.12);color:#fff">Voir les modèles</button>' +
-        '<button type="button" class="btn" data-new-ai style="background:rgba(255,255,255,.12);color:#fff">✦ Générer avec l’IA</button></div></div>' +
-        '</section>';
-
-      if (libraryIndex().length === 0 && !filteredRemote.length && !q) {
-        html += '<div class="empty-state"><b>Votre espace est prêt</b>Créez un classeur vide, partez d’un modèle professionnel ou décrivez votre besoin à Elen AI.</div>';
-      }
       html += sectionDocs('Documents récents', filteredLocal.length + filteredRemote.length, [...filteredLocal, ...filteredRemote].slice(0, 8), 'recent', 'Aucun document pour le moment.');
       html += sectionDocs('Favoris', favorites.length, favorites.slice(0, 4), 'favorites', 'Marquez un document avec ★ pour le retrouver ici.');
       if (state.cloud.online) html += sectionDocs('Documents partagés', shared.length, shared.slice(0, 4), 'shared', 'Les classeurs partagés avec vous apparaissent ici.');
       html += '<div class="section-head"><h2>Modèles</h2><span class="count">' + T.TEMPLATES.length + '</span><span class="spacer"></span><button type="button" class="link-btn" data-nav="templates">Toute la galerie →</button></div>';
       html += templateGrid(T.TEMPLATES.slice(0, 4)).join('');
-      html += activityHTML(6);
     } else if (nav === 'recent') {
       html += '<div class="section-head"><h2>Documents récents</h2><span class="count">' + (filteredLocal.length + filteredRemote.length) + '</span></div>';
       html += (filteredLocal.length + filteredRemote.length) ? '<div class="card-grid">' + [...filteredLocal, ...filteredRemote].map((e) => docCardHTML(e)).join('') + '</div>'
@@ -1939,7 +1925,7 @@
   $('#findClose').addEventListener('click', closeFind);
 
   // ============================================================
-  //  Elen AI — panneau
+  //  IA — panneau
   // ============================================================
   const aiPanel = $('#aiPanel');
   function toggleAi(force) {
@@ -1947,7 +1933,7 @@
     aiPanel.hidden = !state.aiOpen;
     if (state.aiOpen) {
       if (!$$('.ai-msg', $('#aiMessages')).length) {
-        addAiMessage('bot', '<b>Bonjour, je suis Elen AI.</b><br>Je travaille directement sur votre classeur, même sans Internet. Demandez-moi une analyse, un graphique, un tableau de bord, une prévision ou un modèle.<br><span class="ai-note">Les modifications proposées ne s’appliquent qu’après votre confirmation. Ctrl+Z permet d’annuler.</span>');
+        addAiMessage('bot', '<b>Bonjour.</b><br>Que souhaitez-vous faire dans ce classeur ?');
       }
       setTimeout(() => { const i = $('#aiInput'); if (i && state.view === 'editor') i.focus(); }, 40);
     }
@@ -2016,7 +2002,7 @@
       if (settings().remoteAi && state.cloud.online && api.isLoggedIn()) {
         const remoteConfigured = await api.remoteAiStatus();
         if (remoteConfigured) {
-          const think = addAiMessage('bot', '<span class="ai-thinking">Elen AI réfléchit…</span>');
+          const think = addAiMessage('bot', '<span class="ai-thinking">IA réfléchit…</span>');
           try {
             const reply = await api.askRemoteAi(command, aiContextText());
             think.innerHTML = esc(reply).replace(/\n/g, '<br>') + '<span class="ai-note">Réponse de l’IA distante, à partir des indicateurs calculés localement. Aucune modification appliquée.</span>';
@@ -2050,7 +2036,7 @@
         if (undoStack.length > MAX_UNDO) undoStack.shift();
         redoStack.length = 0;
       }
-      historyLog.unshift({ at: new Date().toISOString(), label: 'Elen AI : ' + (result.intent || 'action') });
+      historyLog.unshift({ at: new Date().toISOString(), label: 'IA : ' + (result.intent || 'action') });
       rebuildAll();
       saveNow();
       addAiMessage('bot', 'Action appliquée : <b>' + esc(result.label || 'terminé') + '</b>. Vous pouvez annuler avec Ctrl+Z.', null, 'Action réellement appliquée.');
@@ -2072,8 +2058,8 @@
 
   function openAiTemplateModal() {
     openModal({
-      title: 'AI Template Generator',
-      body: '<p>Décrivez le tableau souhaité. Elen AI construit un classeur complet (colonnes, formules, styles, totaux, graphiques).</p>' +
+      title: 'Créer un modèle avec l’IA',
+      body: '<p>Décrivez le tableau souhaité. IA construit un classeur complet (colonnes, formules, styles, totaux, graphiques).</p>' +
         '<div class="field"><label for="aiTplText">Votre description</label><textarea id="aiTplText" rows="4" placeholder="Ex. : Crée un tableau de gestion des dépenses mensuelles avec catégories, graphiques, totaux et indicateurs de budget."></textarea></div>',
       actions: [
         { label: 'Annuler', onClick: ({ close }) => close() },

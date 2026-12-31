@@ -545,3 +545,24 @@ input, select, textarea { accent-color: var(--teal); }
   .topbar { gap: 8px; padding-inline: 10px; }
   .brand-suite { display: none; }
 }
+
+/* Interface compacte */
+.side { width: 216px; padding: 14px 10px 10px; }
+.nav-item { gap: 9px; padding: 7px 9px; font-size: 13px; border-radius: 7px; }
+.nav-item svg { width: 16px !important; height: 16px !important; flex: 0 0 16px; }
+.nav-item svg * { fill: none !important; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.ribbon-tabs { gap: 0; padding: 0 10px; }
+.ribbon-tab { padding: 7px 10px 6px; font-size: 12px; font-weight: 550; }
+.toolbar { gap: 4px; padding: 3px 9px; min-height: 38px; }
+.tool-group { gap: 1px; padding-right: 5px; }
+.tool { min-width: 28px; height: 28px; padding: 0 5px; border-radius: 6px; font-size: 12px; }
+.tool svg { width: 14px; height: 14px; }
+.toolbar-ai { margin-left: auto; border-left: 1px solid var(--line); border-right: 0; padding: 0 0 0 7px; }
+.toolbar-ai .tool { gap: 5px; min-width: 48px; color: var(--teal-deep); }
+.toolbar-ai .tool svg { width: 15px; height: 15px; }
+.toolbar-ai .tool:hover { background: var(--teal-tint); }
+.ribbon-panel { gap: 4px; }
+.rbtn { height: 27px; padding: 0 8px; font-size: 11.5px; border-radius: 6px; }
+.fmt-select { height: 28px; min-width: 72px; padding: 0 7px; border-radius: 6px; font-size: 12px; }
+.fmt-select-sm { min-width: 52px; }
+.formula-bar { min-height: 34px; }

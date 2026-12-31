@@ -692,6 +692,6 @@
     return t.build();
   }
 
-  global.ElenTemplates = { TEMPLATES, CATEGORIES, buildTemplate, getTemplate, generateFromText, HEAD, TITLE, TOTAL };
+  global.ElenTemplates = { TEMPLATES: TEMPLATES.slice(0, 5), CATEGORIES, buildTemplate, getTemplate, generateFromText, HEAD, TITLE, TOTAL };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.ElenTemplates;
 })(typeof window !== 'undefined' ? window : globalThis);

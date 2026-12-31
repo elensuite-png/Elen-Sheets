@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elen Sheets — Tableur intelligent</title>
-  <meta name="description" content="Elen Sheets, le tableur intelligent de la suite Elen : tableur professionnel, IA intégrée, graphiques, tableaux de bord, formules, .xlsx, .csv, PDF, FCFA.">
+  <title>Elen Sheets</title>
+  <meta name="description" content="Elen Sheets — tableur et classeurs.">
   <meta name="theme-color" content="#faf6f0">
   <link rel="icon" type="image/png" href="img/elen-sheets.png">
   <link rel="stylesheet" href="css/styles.css">
@@ -32,7 +32,6 @@
         <button type="button" class="nav-item" data-nav="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg> Favoris</button>
         <button type="button" class="nav-item" data-nav="shared"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg> Partagés</button>
 <button type="button" class="nav-item" data-nav="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg> Activité</button>
-        <button type="button" class="nav-item" data-nav="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg> Assistant IA</button>
 </nav>
 
       <div class="side-foot">
@@ -106,7 +105,6 @@
         <button id="btnSaveDesktop" class="btn btn-ghost" type="button" title="Enregistrer sur l'ordinateur (Ctrl+S)">Enregistrer</button>
         <button id="btnCloud" class="btn btn-ghost" type="button" title="Compte et synchronisation">Cloud</button>
         <button id="btnTheme" class="btn btn-ghost" type="button" title="Thème clair / sombre">Thème</button>
-        <button id="btnAi" class="btn btn-ai" type="button" title="Ouvrir Elen AI">✦ Elen AI</button>
       </div>
     </header>
 
@@ -119,7 +117,6 @@
       <button type="button" class="ribbon-tab" data-tab="layout" role="tab">Mise en page</button>
       <button type="button" class="ribbon-tab" data-tab="charts" role="tab">Graphiques</button>
       <button type="button" class="ribbon-tab" data-tab="automation" role="tab">Automatisation</button>
-      <button type="button" class="ribbon-tab" data-tab="ai" role="tab">IA</button>
       <button type="button" class="ribbon-tab" data-tab="view" role="tab">Affichage</button>
     </div>
 
@@ -194,7 +191,7 @@
         </div>
       </div>
 
-      <!-- Insertion -->
+      <div class="tool-group toolbar-ai"><button id="btnAi" class="tool" type="button" title="Ouvrir l’IA" aria-label="Ouvrir l’IA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>IA</span></button></div>\n\n      <!-- Insertion -->
       <div class="ribbon-panel" data-panel="insert" hidden>
         <div class="tool-group">
           <button class="rbtn" type="button" data-cmd="insert-row-above">Ligne au-dessus</button>
@@ -317,25 +314,9 @@
         </div>
       </div>
 
-      <!-- IA -->
-      <div class="ribbon-panel" data-panel="ai" hidden>
-        <div class="tool-group">
-          <button class="rbtn rbtn-accent" type="button" data-ai-prompt="Analyse mes données">Analyser</button>
-          <button class="rbtn" type="button" data-ai-prompt="Trouve les erreurs">Trouver les erreurs</button>
-          <button class="rbtn" type="button" data-ai-prompt="Nettoie mes données">Nettoyer</button>
-          <button class="rbtn" type="button" data-ai-prompt="Génère un graphique">Graphique</button>
-          <button class="rbtn" type="button" data-ai-prompt="Transforme ces données en tableau de bord">Tableau de bord</button>
-          <button class="rbtn" type="button" data-ai-prompt="Identifie les tendances">Tendances</button>
-          <button class="rbtn" type="button" data-ai-prompt="Prévois les ventes du prochain trimestre">Prévision</button>
-          <button class="rbtn" type="button" data-cmd="ai-template">Générateur de modèle</button>
-        </div>
-        <span class="ribbon-hint">Les actions IA demandent confirmation et s'annulent avec Ctrl+Z.</span>
-      </div>
-
       <!-- Affichage -->
       <div class="ribbon-panel" data-panel="view" hidden>
         <div class="tool-group">
-          <button class="rbtn" type="button" data-cmd="toggle-ai">Assistant IA</button>
           <button class="rbtn" type="button" data-cmd="theme">Thème clair / sombre</button>
           <button class="rbtn" type="button" data-cmd="gridlines">Quadrillage</button>
         </div>
