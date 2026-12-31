@@ -7,6 +7,12 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'frontend/index.html'), 'utf8');
 
+test('dashboard : les actions rapides utilisent les fonctions existantes', () => {
+  const app = fs.readFileSync(path.join(root, 'frontend/js/app.js'), 'utf8');
+  for (const action of ['blank', 'ai', 'import', 'template']) assert.ok(app.includes("action === '" + action + "'"));
+  assert.match(app, /T\\.TEMPLATES\\.slice\\(0, 5\\)/);
+});
+
 test('index.html : ressources référencées présentes et scripts dans le bon ordre', () => {
   const refs = [...html.matchAll(/(?:href|src)="((?:css|js|img)\/[^"]+)"/g)].map((m) => m[1]);
   assert.ok(refs.length >= 8);
@@ -28,6 +34,8 @@ test('index.html : éléments clés de l’interface présents', () => {
   assert.match(html, /data-nav="templates"/);
   assert.match(html, /data-nav="settings"/);
   assert.ok(!html.includes('Elen AI'), 'nom IA retiré');
+  assert.ok(html.includes('data-nav="templates"'), 'navigation modèles');
+  assert.ok(html.includes('data-nav="settings"'), 'navigation paramètres');
   for (const exp of ['data-export="xlsx"', 'data-export="csv"', 'data-export="pdf"', 'data-export="elen"']) {
     assert.ok(html.includes(exp), 'export : ' + exp);
   }

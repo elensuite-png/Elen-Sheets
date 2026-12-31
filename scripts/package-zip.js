@@ -68,12 +68,12 @@ function dosDateTime(date) {
   return { time, day };
 }
 
-function buildZip(entries) {
+function buildZip(entries, prefix = PREFIX) {
   const chunks = [];
   const central = [];
   let offset = 0;
   for (const e of entries) {
-    const name = Buffer.from(PREFIX + '/' + e.rel + (e.dir ? '/' : ''), 'utf8');
+    const name = Buffer.from(prefix + '/' + e.rel + (e.dir ? '/' : ''), 'utf8');
     const raw = e.dir ? Buffer.alloc(0) : fs.readFileSync(e.full);
     const crc = crc32(raw);
     let method = 0;

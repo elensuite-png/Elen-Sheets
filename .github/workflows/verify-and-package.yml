@@ -1,0 +1,42 @@
+name: Verify and package Elen Sheets
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run test suite
+        run: npm test
+      - name: Check project integrity
+        run: npm run check
+      - name: Build project archives
+        run: |
+          npm run zip
+          npm run zip:ui
+      - name: Upload project archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: elen-sheets-redesign-archives
+          path: |
+            ELEN-SHEETS-FULL-PROJECT.zip
+            ELEN-SHEETS-UI-REDESIGN.zip
+          if-no-files-found: error
+          retention-days: 30
+  tauri-windows-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check Tauri 2 Windows build
+        run: cargo check --manifest-path src-tauri/Cargo.toml
