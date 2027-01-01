@@ -300,11 +300,11 @@ async function createApp(options) {
       const provider = String(process.env.AI_PROVIDER || 'openai').toLowerCase();
       const model = process.env.AI_MODEL || (provider === 'gemini' ? 'gemini-2.5-flash' : 'gpt-4o-mini');
       const systemPrompt = 'Tu es Elen AI, assistant de tableur. Réponds en français, brièvement. Utilise uniquement les chiffres fournis dans le contexte. N’invente jamais de résultat de calcul. Si une donnée manque, dis-le.';
-      const userPrompt = 'Contexte du classeur (calculé par le moteur local) :\\n' + (context || '(aucun)') + '\\n\\nQuestion : ' + question;
+      const userPrompt = 'Contexte du classeur (calculé par le moteur local) :\n' + (context || '(aucun)') + '\n\nQuestion : ' + question;
       try {
         let r, data, reply = '';
         if (provider === 'gemini') {
-          const base = (process.env.AI_API_URL || 'https://generativelanguage.googleapis.com/v1beta').replace(/\\/+$/, '');
+          const base = (process.env.AI_API_URL || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
           const endpoint = base + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(process.env.AI_API_KEY);
           r = await fetch(endpoint, {
             method: 'POST',
@@ -320,7 +320,7 @@ async function createApp(options) {
           reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
             ? data.candidates[0].content.parts.map((part) => part.text || '').join('').slice(0, 4000) : '';
         } else {
-          const base = (process.env.AI_API_URL || 'https://api.openai.com/v1').replace(/\\/+$/, '');
+          const base = (process.env.AI_API_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
           r = await fetch(base + '/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.AI_API_KEY },
