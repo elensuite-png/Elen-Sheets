@@ -121,7 +121,7 @@
   let saveState = 'local'; // local | saving | cloud | offline
 
   const state = {
-    view: 'home', nav: 'home', search: '', tplCategory: 'Tous', aiOpen: false,
+    view: 'home', nav: 'home', search: '', aiOpen: false,
     cloud: { online: false, rc: false, user: null, cloudDocs: [], status: 'local' },
     busy: false
   };
@@ -273,24 +273,15 @@
         '<button type="button" class="quick-action primary" data-dashboard-action="blank"><span class="quick-icon">＋</span><span><b>Nouveau classeur</b><small>Feuille vide</small></span></button>' +
         '<button type="button" class="quick-action" data-dashboard-action="ai"><span class="quick-icon">✧</span><span><b>Générer avec l’IA</b><small>À partir d’une demande</small></span></button>' +
         '<button type="button" class="quick-action" data-dashboard-action="import"><span class="quick-icon">↥</span><span><b>Importer</b><small>XLSX, CSV ou ELEN</small></span></button>' +
-        '<button type="button" class="quick-action" data-dashboard-action="template"><span class="quick-icon">▦</span><span><b>Modèles</b><small>Partir d’un exemple</small></span></button></section>';
+        '</section>';
       html += '<div class="section-head"><h2>Récemment modifiés</h2><span class="spacer"></span><button type="button" class="link-btn" data-nav="recent">Voir tout</button></div>';
-      html += all.length ? '<div class="card-grid">' + all.slice(0, 6).map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Créez un classeur ou commencez avec un modèle.</div>';
-      html += '<div class="section-head"><h2>Modèles</h2><span class="spacer"></span><button type="button" class="link-btn" data-nav="templates">Tous les modèles</button></div>';
-      html += '<div class="card-grid template-grid">' + templateGrid(T.TEMPLATES.slice(0, 5)).join('') + '</div>';
+      html += all.length ? '<div class="card-grid">' + all.slice(0, 6).map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Créez un classeur pour commencer.</div>';
     } else if (state.nav === 'recent') {
       html += '<div class="section-head"><h1>Mes classeurs</h1></div>' + (all.length ? '<div class="card-grid">' + all.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun classeur</b>Les documents apparaîtront ici.</div>');
     } else if (state.nav === 'favorites') {
       html += '<div class="section-head"><h1>Favoris</h1></div>' + (favorites.length ? '<div class="card-grid">' + favorites.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun favori</b>Les classeurs marqués comme favoris apparaîtront ici.</div>');
     } else if (state.nav === 'shared') {
       html += '<div class="section-head"><h1>Partagés avec moi</h1></div>' + (shared.length ? '<div class="card-grid">' + shared.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun document partagé</b>Les classeurs partagés avec votre compte apparaîtront ici.</div>');
-    } else if (state.nav === 'templates') {
-      const cats = T.CATEGORIES;
-      const tpls = T.TEMPLATES.filter((t) => (state.tplCategory === 'Tous' || t.category === state.tplCategory) && matchQ(t));
-      html += '<div class="section-head"><h1>Modèles</h1></div>';
-      html += '<div class="ai-gen-box"><input id="aiTemplateInput" type="text" placeholder="Décrire le classeur à créer…" aria-label="Décrire un modèle"><button type="button" class="btn btn-primary" data-gen-ai>Générer</button></div>';
-      html += '<div class="tpl-cats">' + cats.map((c) => '<button type="button" class="cat-chip' + (state.tplCategory === c ? ' is-active' : '') + '" data-tpl-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
-      html += tpls.length ? '<div class="card-grid template-grid">' + templateGrid(tpls).join('') + '</div>' : '<div class="empty-state"><b>Aucun modèle trouvé</b>Essayez une autre recherche.</div>';
     } else if (state.nav === 'activity') {
       html += '<div class="section-head"><h1>Activité</h1></div>' + activityHTML(30);
     }
@@ -302,14 +293,6 @@
     if (entries.length) h += '<div class="card-grid">' + entries.map((e) => docCardHTML(e)).join('') + '</div>';
     else h += '<div class="empty-state">' + esc(emptyText || 'Aucun élément.') + '</div>';
     return h;
-  }
-  function templateGrid(list) {
-    const cards = list.map((t) => '<article class="tpl-card">' +
-      '<div class="thumb" data-use-tpl="' + esc(t.id) + '" title="Utiliser ce modèle">' + thumbHTML(t.thumb && t.thumb.type, t.thumb && t.thumb.color) + '</div>' +
-      '<div class="info"><b>' + esc(t.name) + '</b><small>' + esc(t.category) + '</small><p>' + esc(t.description) + '</p>' +
-      '<div class="doc-meta"><span class="chip terra">' + esc(t.category) + '</span></div>' +
-      '<div class="doc-actions"><button type="button" class="btn btn-primary" data-use-tpl="' + esc(t.id) + '">Utiliser ce modèle</button></div></div></article>');
-    return cards;
   }
   function activityHTML(limit) {
     const local = getActivityLocal();
@@ -2183,21 +2166,10 @@
     closeFind();
     gridScroll.focus({ preventScroll: true });
   }
-  function createFromTemplate(tplId) {
-    const d = T.buildTemplate(tplId);
-    if (!d) return toast('Modèle introuvable');
-    const full = normalizeDoc(d);
-    openDoc(full);
-    addActivity('Modèle utilisé', (T.getTemplate(tplId) || {}).name || '');
-    toast('Modèle chargé');
-  }
   function loadNewDoc(kind) {
     if (editing) finishEditing();
     let d;
-    if (kind === 'budget') d = T.buildTemplate('budget-mensuel');
-    else if (kind === 'devis') d = T.buildTemplate('devis-client');
-    else if (kind === 'dashboard') d = T.buildTemplate('tableau-bord-ventes');
-    else d = { name: 'Classeur sans titre', sheets: [newSheet('Feuille 1')], active: null };
+    d = { name: 'Classeur sans titre', sheets: [newSheet('Feuille 1')], active: null };
     if (kind !== 'blank') { openDoc(normalizeDoc(d)); return; }
     doc = normalizeDoc(d);
     docNameEl.value = doc.name;
@@ -2400,7 +2372,6 @@
       if (action === 'blank') openDoc(newBlankDoc());
       else if (action === 'ai') { openDoc(newBlankDoc(), { openAi: true }); openAiTemplateModal(); }
       else if (action === 'import') openFromDisk();
-      else if (action === 'template') showHome('templates');
       return;
     }
     const navBtn = e.target.closest('[data-nav]');
@@ -2410,8 +2381,6 @@
     if (e.target.closest('[data-new-ai]')) { openDoc(newBlankDoc(), { openAi: true }); openAiTemplateModal(); return; }
     const tplCat = e.target.closest('[data-tpl-cat]');
     if (tplCat) { state.tplCategory = tplCat.dataset.tplCat; renderHome(); return; }
-    const useTpl = e.target.closest('[data-use-tpl]');
-    if (useTpl) { createFromTemplate(useTpl.dataset.useTpl); return; }
     if (e.target.closest('[data-gen-ai]')) {
       const input = $('#aiTemplateInput');
       const text = input ? input.value.trim() : '';
