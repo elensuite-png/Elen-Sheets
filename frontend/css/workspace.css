@@ -717,3 +717,70 @@ html[data-theme="dark"] .grid td.cell.sel { background: rgba(98,181,167,.17); }
   .home-content { padding: 16px 12px 26px; }
   .hero-card { padding: 18px; }
 }
+
+
+/* Elen Sheets — workspace polish v2 */
+.home-view { min-width: 0; }
+.home-main { min-width: 0; }
+.side { flex: 0 0 236px; }
+.home-content { width: 100%; max-width: 1600px; margin-inline: auto; }
+.dashboard-intro { max-width: 880px; }
+.dashboard-intro .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.dashboard-intro .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .65; }
+.dashboard-intro h1 { max-width: 24ch; font-weight: 680; }
+.quick-action { min-height: 72px; padding: 12px 14px; border-color: var(--line); background: var(--surface); }
+.quick-action:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.quick-action:not(.primary):hover { border-color: var(--line-strong); background: var(--paper); }
+.quick-action .quick-icon { width: 32px; height: 32px; flex-basis: 32px; border-radius: 8px; }
+.quick-action small { color: var(--muted); }
+.quick-action.primary { border-color: var(--teal); }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-grid { align-items: stretch; }
+.doc-card { min-width: 0; }
+.doc-card:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+.cloud-bar { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.home-actions { gap: 7px; }
+.search-wrap { border: 1px solid var(--line); background: var(--paper); }
+.search-wrap input { min-width: 0; }
+.editor-view { min-width: 0; min-height: 0; }
+.topbar { flex-wrap: nowrap; }
+.topbar .brand { min-width: 0; }
+.doc-name { min-width: 100px; }
+.ribbon-tabs { display: flex; align-items: stretch; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+.ribbon-tab { white-space: nowrap; }
+.toolbar { min-width: 0; }
+.ribbon-panel { min-width: max-content; }
+.formula-bar { min-width: 0; }
+.formula-input { min-width: 0; }
+.sheet-area { min-width: 0; }
+.grid-scroll { overscroll-behavior: contain; }
+.grid td.cell.active { outline-width: 2px; outline-offset: -2px; }
+.ai-panel { min-width: 0; }
+.ai-form input { min-width: 0; }
+.menu button:focus-visible, .rbtn:focus-visible, .ribbon-tab:focus-visible, .tab:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+@media (min-width: 1500px) {
+  .home-content { padding-inline: 48px; }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+}
+@media (max-width: 900px) {
+  .side { flex-basis: 68px; }
+  .home-main { width: calc(100% - 68px); }
+  .quick-actions { gap: 8px; }
+  .topbar .brand-text { display: none; }
+}
+@media (max-width: 640px) {
+  .home-top { flex-wrap: wrap; }
+  .search-wrap { flex: 1 1 100%; max-width: none; }
+  .home-actions { width: 100%; justify-content: flex-end; }
+  .quick-actions { grid-template-columns: 1fr; }
+  .quick-action { min-height: 60px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .topbar { overflow-x: auto; }
+  .topbar-actions { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-action, .doc-card, button, input, select { transition: none !important; }
+}
