@@ -215,32 +215,11 @@
     return t ? 'Modifié ' + t : '';
   }
 
-  function thumbHTML(type, color) {
-    const c = color || '#b24e29';
-    switch (type) {
-      case 'bars': return '<div class="thumb-bars">' + [42, 68, 35, 82, 55, 74].map((h, i) => '<span style="height:' + h + '%;background:' + (i % 2 ? c : 'var(--terra)') + '"></span>').join('') + '</div>';
-      case 'line': return '<div class="thumb-bars" style="align-items:center;gap:3px">' + [30, 48, 40, 62, 58, 80, 92].map((h) => '<span style="height:3px;flex:1;border-radius:2px;transform:translateY(' + (40 - h / 2) + 'px);background:' + c + '"></span>').join('') + '</div>';
-      case 'donut': return '<div style="display:flex;height:100%;align-items:center;gap:12px"><div style="width:70px;height:70px;border-radius:50%;background:conic-gradient(' + c + ' 0 42%, var(--peach) 42% 70%, var(--teal) 70% 88%, var(--sand) 88% 100%);position:relative"><div style="position:absolute;inset:20px;border-radius:50%;background:var(--surface)"></div></div><div class="thumb-lines" style="flex:1"><i style="width:80%;background:' + c + '"></i><i style="width:60%"></i><i style="width:70%"></i></div></div>';
-      case 'funnel': return '<div style="display:flex;flex-direction:column;gap:5px;justify-content:center;height:100%">' + [100, 78, 56, 34].map((w, i) => '<i style="display:block;height:12px;border-radius:4px;width:' + w + '%;background:' + c + ';opacity:' + (1 - i * 0.18) + '"></i>').join('') + '</div>';
-      case 'dashboard': return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;height:100%;align-content:center"><i style="grid-column:1/-1;height:16px;border-radius:4px;background:var(--peach-tint)"></i>' + Array.from({ length: 6 }, (_, i) => '<i style="display:block;height:18px;border-radius:4px;background:' + (i % 3 === 0 ? c : 'var(--sand)') + ';opacity:' + (i % 3 === 0 ? 0.85 : 1) + '"></i>').join('') + '</div>';
-      case 'doc': return '<div class="thumb-text"><i style="width:45%;background:' + c + '"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:82%"></i><i style="width:55%"></i></div>';
-      case 'timeline': return '<div style="display:flex;flex-direction:column;gap:7px;justify-content:center;height:100%">' + [85, 60, 72, 48, 35].map((w, i) => '<div style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:' + c + ';display:block"></i><i style="display:block;height:7px;border-radius:4px;width:' + w + '%;background:var(--line-strong)"></i></div>').join('') + '</div>';
-      case 'table': default: return '<div class="thumb-table">' + Array.from({ length: 12 }, () => '<i></i>').join('') + '</div>';
-    }
-  }
-  function docThumbType(d) {
-    const s = d.sheets && d.sheets[0];
-    if (!s) return 'table';
-    if ((s.charts || []).length) return s.charts.some((c) => c.type === 'pie') ? 'donut' : 'bars';
-    return d.sheets.reduce((n, sh) => n + Object.keys(sh.cells || {}).length, 0) > 0 ? 'table' : 'text';
-  }
   function docCardHTML(entry, opts) {
     opts = opts || {};
-    const thumb = entry.thumb || (entry.hasCharts ? 'bars' : (entry.cells > 8 ? 'table' : 'text'));
     const cloud = !!entry.remoteId;
     return '<article class="doc-card" data-doc-card="' + esc(entry.id) + '">' +
       '<button type="button" class="star' + (entry.favorite ? ' on' : '') + '" data-star="' + esc(entry.id) + '" title="Favori" aria-label="Basculer favori">' + (entry.favorite ? '★' : '☆') + '</button>' +
-      '<div class="thumb" data-open-doc="' + esc(entry.id) + '"' + (entry.cloudDoc ? ' data-cloud-open="' + esc(entry.id) + '"' : '') + ' title="Ouvrir">' + thumbHTML(thumb, entry.color) + '</div>' +
       '<div class="info"><b data-open-doc="' + esc(entry.id) + '"' + (entry.cloudDoc ? ' data-cloud-open="' + esc(entry.id) + '"' : '') + ' style="cursor:pointer">' + esc(entry.name || 'Classeur sans titre') + '</b>' +
       '<small>' + esc(entry.cloudDoc ? ('Cloud · modifié ' + relTime(entry.updatedAt)) : (relativeLabel(entry.updatedAt) || 'Jamais modifié')) + '</small>' +
       '<div class="doc-meta"><span class="chip">' + (entry.sheets || 1) + ' feuille' + ((entry.sheets || 1) > 1 ? 's' : '') + '</span>' +
@@ -255,10 +234,10 @@
     const content = $('#homeContent');
     const idx = libraryIndex();
     const q = state.search.trim().toLowerCase();
-    const localEntries = idx.map((e) => Object.assign({}, e, { thumb: e.hasCharts ? 'bars' : (e.cells > 8 ? 'table' : 'text'), cloudDoc: false }));
+    const localEntries = idx.map((e) => Object.assign({}, e, { cloudDoc: false }));
     const remoteEntries = (state.cloud.cloudDocs || []).map((d) => ({
       id: d.id, name: d.name, updatedAt: d.updatedAt, favorite: !!d.favorite, sheets: d.sheets || 1,
-      thumb: 'table', cloudDoc: true, cloudRole: d.role, remoteId: d.id, ownerName: d.ownerName
+      cloudDoc: true, cloudRole: d.role, remoteId: d.id, ownerName: d.ownerName
     }));
     const matchQ = (e) => !q || String(e.name || '').toLowerCase().includes(q) || String(e.category || '').toLowerCase().includes(q) || String(e.description || '').toLowerCase().includes(q);
     const local = localEntries.filter(matchQ);
