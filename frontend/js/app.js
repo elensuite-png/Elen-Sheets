@@ -368,8 +368,11 @@
     const st = settings();
     let body = '';
     if (!state.cloud.user) {
-      body += '<div class="field"><label for="cloudServer">Adresse du serveur Elen</label><input id="cloudServer" type="url" placeholder="http://localhost:8787 ou https://mon-serveur.exemple" value="' + esc(st.serverUrl || '') + '"><span class="hint">Laissez vide pour utiliser le même serveur que cette page. En application de bureau, indiquez l’URL complète (HTTPS recommandé).</span></div>';
-      body += '<div class="cloud-bar" style="margin-bottom:12px"><span id="cloudStatus">' + (state.cloud.online ? 'Serveur joignable.' : 'Serveur non joignable pour le moment (mode local actif).') + '</span><span class="spacer"></span><button type="button" class="btn btn-ghost" id="cloudTest">Vérifier le serveur</button></div>';
+      const desktopApp = !!(window.__TAURI__ || window.__TAURI_INTERNALS__);
+      if (desktopApp) {
+        body += '<div class="field"><label for="cloudServer">Serveur Elen</label><input id="cloudServer" type="url" placeholder="https://mon-serveur.exemple" value="' + esc(st.serverUrl || '') + '"></div>';
+      }
+      body += '<div class="cloud-bar" style="margin-bottom:12px"><span id="cloudStatus">' + (state.cloud.online ? 'Serveur Elen disponible' : 'Connexion au serveur indisponible') + '</span><span class="spacer"></span></div>';
       body += '<div class="row-2"><div class="field"><label for="authName">Nom</label><input id="authName" type="text" placeholder="Votre nom" autocomplete="name"></div>' +
         '<div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" placeholder="vous@exemple.com" autocomplete="email"></div></div>' +
         '<div class="field"><label for="authPass">Mot de passe</label><input id="authPass" type="password" placeholder="8 caractères minimum" autocomplete="current-password"></div>' +
@@ -388,14 +391,7 @@
         try { await refreshCloud(); } catch (e) { /* ignore */ }
         const s = $('#cloudStatus'); if (s) s.textContent = state.cloud.online ? 'Serveur joignable.' : 'Serveur non joignable (mode local actif).';
       });
-      const testBtn = $('#cloudTest');
-      if (testBtn) testBtn.addEventListener('click', async () => {
-        const s = $('#cloudStatus'); s.textContent = 'Vérification…';
-        if (serverInput) window.ElenApi.saveSettings({ serverUrl: serverInput.value.trim() });
-        const ok = await api.checkHealth(true);
-        state.cloud.online = ok;
-        s.textContent = ok ? 'Serveur joignable.' : 'Serveur non joignable (mode local actif).';
-      });
+
     } else {
       const u = state.cloud.user;
       body += '<div class="field"><label>Compte</label><div><b>' + esc(u.name) + '</b> · ' + esc(u.email) + '</div></div>';
