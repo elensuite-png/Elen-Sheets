@@ -784,3 +784,6 @@ html[data-theme="dark"] .grid td.cell.sel { background: rgba(98,181,167,.17); }
 @media (prefers-reduced-motion: reduce) {
   .quick-action, .doc-card, button, input, select { transition: none !important; }
 }
+
+/* Keep the assistant anchored inside the sheet area on every viewport. */
+.ai-panel { position: absolute; top: 0; right: 0; bottom: 0; z-index: 30; }
