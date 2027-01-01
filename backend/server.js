@@ -297,25 +297,41 @@ async function createApp(options) {
       const question = sanitizeText(body.question, 2000);
       const context = sanitizeText(body.context, 6000);
       if (!question) return fail(res, 400, 'invalid_request', 'Question vide.');
-      const base = (process.env.AI_API_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
+      const provider = String(process.env.AI_PROVIDER || 'openai').toLowerCase();
+      const model = process.env.AI_MODEL || (provider === 'gemini' ? 'gemini-2.5-flash' : 'gpt-4o-mini');
+      const systemPrompt = 'Tu es Elen AI, assistant de tableur. Réponds en français, brièvement. Utilise uniquement les chiffres fournis dans le contexte. N’invente jamais de résultat de calcul. Si une donnée manque, dis-le.';
+      const userPrompt = 'Contexte du classeur (calculé par le moteur local) :\\n' + (context || '(aucun)') + '\\n\\nQuestion : ' + question;
       try {
-        const r = await fetch(base + '/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.AI_API_KEY },
-          body: JSON.stringify({
-            model: process.env.AI_MODEL || 'gpt-4o-mini',
-            temperature: 0.2,
-            max_tokens: 700,
-            messages: [
-              { role: 'system', content: 'Tu es Elen AI, assistant de tableur. Réponds en français, brièvement. Utilise uniquement les chiffres fournis dans le contexte. N’invente jamais de résultat de calcul. Si une donnée manque, dis-le.' },
-              { role: 'user', content: 'Contexte du classeur (calculé par le moteur local) :\n' + (context || '(aucun)') + '\n\nQuestion : ' + question }
-            ]
-          }),
-          signal: AbortSignal.timeout(25000)
-        });
-        const data = await r.json().catch(() => null);
+        let r, data, reply = '';
+        if (provider === 'gemini') {
+          const base = (process.env.AI_API_URL || 'https://generativelanguage.googleapis.com/v1beta').replace(/\\/+$/, '');
+          const endpoint = base + '/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(process.env.AI_API_KEY);
+          r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+              generationConfig: { temperature: 0.2, maxOutputTokens: 700 }
+            }),
+            signal: AbortSignal.timeout(25000)
+          });
+          data = await r.json().catch(() => null);
+          reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+            ? data.candidates[0].content.parts.map((part) => part.text || '').join('').slice(0, 4000) : '';
+        } else {
+          const base = (process.env.AI_API_URL || 'https://api.openai.com/v1').replace(/\\/+$/, '');
+          r = await fetch(base + '/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.AI_API_KEY },
+            body: JSON.stringify({ model, temperature: 0.2, max_tokens: 700, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }] }),
+            signal: AbortSignal.timeout(25000)
+          });
+          data = await r.json().catch(() => null);
+          reply = data && data.choices && data.choices[0] && data.choices[0].message
+            ? String(data.choices[0].message.content || '').slice(0, 4000) : '';
+        }
         if (!r.ok) return fail(res, 502, 'ai_upstream_error', 'Le fournisseur IA a renvoyé une erreur (' + r.status + ').');
-        const reply = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '').slice(0, 4000) : '';
         if (!reply) return fail(res, 502, 'ai_upstream_error', 'Réponse IA vide.');
         return send(res, 200, { reply });
       } catch (e) {
