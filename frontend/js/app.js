@@ -261,8 +261,15 @@
       html += '<div class="section-head"><h1>Favoris</h1></div>' + (favorites.length ? '<div class="card-grid">' + favorites.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun favori</b>Les classeurs marqués comme favoris apparaîtront ici.</div>');
     } else if (state.nav === 'shared') {
       html += '<div class="section-head"><h1>Partagés avec moi</h1></div>' + (shared.length ? '<div class="card-grid">' + shared.map((e) => docCardHTML(e)).join('') + '</div>' : '<div class="empty-state"><b>Aucun document partagé</b>Les classeurs partagés avec votre compte apparaîtront ici.</div>');
-    } else if (state.nav === 'activity') {
-      html += '<div class="section-head"><h1>Activité</h1></div>' + activityHTML(30);
+    } else if (state.nav === 'analytics') {
+      const loaded = local.map((entry) => loadDocLocal(entry.id)).filter(Boolean);
+      const sheetCount = loaded.reduce((n, d) => n + d.sheets.length, 0);
+      const cellCount = loaded.reduce((n, d) => n + d.sheets.reduce((m, s) => m + Object.keys(s.cells || {}).length, 0), 0);
+      const formulaCount = loaded.reduce((n, d) => n + d.sheets.reduce((m, s) => m + Object.values(s.cells || {}).filter((cell) => cell && typeof cell.v === 'string' && cell.v.startsWith('=')).length, 0), 0);
+      const recent = all.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 5);
+      html += '<section class="analytics-intro"><div><span class="eyebrow">VUE D’ENSEMBLE</span><h1>Analyses</h1><p>Indicateurs calculés à partir de vos classeurs enregistrés sur cet appareil.</p></div><button type="button" class="btn btn-primary" data-dashboard-action="blank">Nouveau classeur</button></section>';
+      html += '<section class="analytics-kpis" aria-label="Indicateurs"><article class="analytics-kpi"><span>Classeurs</span><strong>' + loaded.length + '</strong><small>Documents locaux</small></article><article class="analytics-kpi"><span>Feuilles</span><strong>' + sheetCount + '</strong><small>Dans vos classeurs</small></article><article class="analytics-kpi"><span>Cellules utilisées</span><strong>' + cellCount.toLocaleString('fr-FR') + '</strong><small>Cellules renseignées</small></article><article class="analytics-kpi"><span>Formules</span><strong>' + formulaCount.toLocaleString('fr-FR') + '</strong><small>Calculs enregistrés</small></article></section>';
+      html += '<section class="analytics-panel"><div class="section-head"><h2>Activité récente</h2><button type="button" class="link-btn" data-nav="recent">Tous les classeurs</button></div>' + (recent.length ? '<div class="analytics-list">' + recent.map((entry) => '<button type="button" class="analytics-row" data-open-doc="' + esc(entry.id) + '"><span class="analytics-file">▤</span><span class="analytics-file-meta"><b>' + esc(entry.name || 'Classeur sans titre') + '</b><small>' + esc(relativeLabel(entry.updatedAt) || 'Jamais modifié') + '</small></span><span class="analytics-open">Ouvrir →</span></button>').join('') + '</div>' : '<div class="empty-state"><b>Aucune donnée à analyser</b>Créez ou importez un classeur pour commencer.</div>') + '</section>';
     }
     content.innerHTML = html;
     profileUi();
